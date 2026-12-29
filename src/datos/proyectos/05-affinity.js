@@ -3,7 +3,7 @@ export default {
   url: "affinity", // página: /affinity.html
   nombre: "Affinity Petcare",
   color: "salvia", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "projectes/anuncis/01_ANUNCIOS_TI.jpg", // imagen que pisa el nombre
+  portada: "projectes/anuncis/01_ANUNCIOS_TI.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   home: {

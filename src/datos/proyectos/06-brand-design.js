@@ -3,7 +3,7 @@ export default {
   url: "brand-design", // página: /brand-design.html
   nombre: "Brand",
   color: "terracota", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "projectes/brand/argent_00.jpg", // imagen que pisa el nombre
+  portada: "projectes/brand/argent_00.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   home: {
