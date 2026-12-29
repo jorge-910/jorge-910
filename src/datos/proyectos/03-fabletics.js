@@ -3,7 +3,7 @@ export default {
   url: "fabletics", // página: /fabletics.html
   nombre: "Fabletics",
   color: "azul", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "projectes/fabletics/fabletics_home_01.webp", // imagen que pisa el nombre
+  portada: "projectes/fabletics/fabletics_home_01.webp", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

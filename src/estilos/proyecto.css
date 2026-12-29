@@ -126,7 +126,7 @@
   .verticales { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* ------ Móvil: nombre, imagen y texto, uno debajo de otro ------ */
+/* ------ Móvil: imagen, nombre y texto, uno debajo de otro ------ */
 
 @media (max-width: 600px) {
   .ficha {

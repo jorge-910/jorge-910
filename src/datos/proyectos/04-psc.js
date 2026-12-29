@@ -3,7 +3,7 @@ export default {
   url: "psc", // página: /psc.html
   nombre: "PSC",
   color: "ocre", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "inici/psc-image-1.webp", // imagen que pisa el nombre
+  portada: "inici/psc-image-1.webp", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
