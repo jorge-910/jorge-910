@@ -38,6 +38,19 @@
 
 .ficha-texto p { margin: 0; }
 
+/* Tablet y ordenador: la imagen llega a los bordes de arriba, abajo y derecha */
+@media (min-width: 601px) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr) 33vw;
+    padding-block: 0;
+    padding-right: 0;
+  }
+
+  .ficha h1 { padding-top: 3vw; }
+  .ficha-texto { padding-bottom: 3vw; }
+  .ficha-foto { height: 100%; }
+}
+
 /* ------ Secciones ------ */
 
 .seccion { padding: clamp(56px, 7vw, 120px) var(--borde) 0; }
