@@ -113,8 +113,7 @@
 .servicio p { margin: 0; }
 
 /* ------ Proyectos: dobles páginas ------
-   Media página de color con el nombre y tres piezas; la otra media, la pieza grande.
-   Los pares van al revés. */
+   Media página de color con el nombre y tres piezas; la otra media, la pieza grande. */
 
 .bloque {
   --grande: 36vw;
@@ -124,11 +123,6 @@
   column-gap: var(--hueco);
   padding-left: var(--borde);
   background-color: var(--color);
-}
-
-.bloque:nth-of-type(even) {
-  grid-template-columns: var(--grande) repeat(3, minmax(0, 1fr));
-  padding: 0 var(--borde) 0 0;
 }
 
 /* Las piezas se colocan directamente en la rejilla del bloque */
@@ -171,8 +165,16 @@
   padding: 0;
 }
 
-.bloque:nth-of-type(even) .bloque-texto { grid-column: 2 / span 3; }
-.bloque:nth-of-type(even) .bloque-pieza:first-child { grid-column: 1; }
+/* Los pares, al revés (en móvil todos van igual) */
+@media (min-width: 601px) {
+  .bloque:nth-of-type(even) {
+    grid-template-columns: var(--grande) repeat(3, minmax(0, 1fr));
+    padding: 0 var(--borde) 0 0;
+  }
+
+  .bloque:nth-of-type(even) .bloque-texto { grid-column: 2 / span 3; }
+  .bloque:nth-of-type(even) .bloque-pieza:first-child { grid-column: 1; }
+}
 
 .bloque-pieza img,
 .bloque-pieza video {
@@ -194,6 +196,9 @@
 
   .presentacion-texto { grid-column: 5 / -1; }
   .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+
+  .bloque-texto { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .bloque .ver-mas { justify-self: start; }
 }
 
 /* ------ Móvil ------ */
@@ -224,23 +229,19 @@
   .servicios { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
 
   /* Nombre y texto, pieza grande y las tres pequeñas debajo */
-  .bloque,
-  .bloque:nth-of-type(even) {
+  .bloque {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     padding: 0 var(--borde) 24px;
   }
 
-  .bloque .bloque-texto {
-    grid-column: 1 / -1 !important;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+  .bloque-texto {
+    grid-column: 1 / -1;
     padding-block: 28px 12px;
   }
 
   .bloque h2 { font-size: 20vw; }
-  .bloque .ver-mas { justify-self: start; }
 
   .bloque-pieza { grid-row: 3; padding: 0; }
-  .bloque .bloque-pieza:first-child { grid-area: 2 / 1 / auto / -1 !important; }
+  .bloque-pieza:first-child { grid-area: 2 / 1 / auto / -1; }
 }
