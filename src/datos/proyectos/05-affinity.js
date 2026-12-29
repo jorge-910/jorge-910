@@ -6,9 +6,7 @@ export default {
   portada: "projectes/anuncis/01_ANUNCIOS_TI.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "fila",
     es: {
       titulo: "Affinity",
       subtitulo: "Visual Systems & Graphic Craft",
@@ -22,8 +20,8 @@ export default {
       enlace: "See Affinity work",
     },
     piezas: [
+      { imagen: "projectes/anuncis/01_ANUNCIOS_TI.jpg", alt: { es: "Affinity — anuncio de True Instinct", en: "Affinity — True Instinct ad" } },
       { imagen: "inici/affinity-image-1.webp", alt: { es: "Affinity — sistema visual de marca 1", en: "Affinity — brand visual system 1" } },
-      { imagen: "inici/affinity-image-2.webp", alt: { es: "Affinity — sistema visual de marca 2", en: "Affinity — brand visual system 2" } },
       { imagen: "inici/affinity-image-3.webp", alt: { es: "Affinity — sistema visual de marca 3", en: "Affinity — brand visual system 3" } },
       { imagen: "inici/affinity-image-4.webp", alt: { es: "Affinity — sistema visual de marca 4", en: "Affinity — brand visual system 4" } },
     ],

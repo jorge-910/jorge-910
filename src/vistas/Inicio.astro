@@ -63,6 +63,8 @@ const persona = {
       }
     </section>
 
-    {proyectos.map((proyecto) => <BloqueProyecto proyecto={proyecto} idioma={idioma} />)}
+    <div class="proyectos">
+      {proyectos.map((proyecto) => <BloqueProyecto proyecto={proyecto} idioma={idioma} />)}
+    </div>
   </main>
 </Base>

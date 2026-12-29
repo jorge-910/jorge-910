@@ -6,9 +6,7 @@ export default {
   portada: "projectes/brand/argent_00.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "grande-derecha",
     es: {
       titulo: "Branding",
       subtitulo: "Identidad Visual",

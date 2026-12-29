@@ -112,32 +112,58 @@
 
 .servicio p { margin: 0; }
 
-/* ------ Bloque de proyecto ------
-   El nombre va por encima de las piezas y pisa su borde superior. */
+/* ------ Proyectos: nombre a todo el ancho, una pieza grande y tres pequeñas ------
+   Doce columnas sobre el fondo crema, con mucho espacio entre proyectos */
+
+.proyectos {
+  display: grid;
+  gap: clamp(88px, 14vw, 260px);
+  padding: clamp(24px, 4vw, 80px) var(--borde) clamp(88px, 12vw, 220px);
+}
 
 .bloque {
-  position: relative;
-  padding: 0 var(--borde) clamp(72px, 10vw, 180px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--hueco);
 }
 
 .bloque h2 {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 -0.3em -0.04em; /* el margen negativo es lo que pisa la imagen */
-  font-size: clamp(64px, 17vw, 330px);
+  grid-column: 1 / -1;
+  margin: 0 0 2.4vw -0.04em;
+  font-size: clamp(56px, 14vw, 270px);
   letter-spacing: -0.03em;
-  line-height: 0.95;
-  pointer-events: none;
+  line-height: 0.9;
 }
 
-.bloque-piezas {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
-  gap: var(--hueco);
+.bloque-texto {
+  grid-area: 2 / 8 / auto / span 4;
 }
 
-.bloque-pieza { grid-column: span 3; }
+.bloque h3 {
+  margin-bottom: 10px;
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.15;
+}
+
+.bloque p { margin: 0 0 14px; }
+
+/* Las piezas se colocan directamente en la rejilla del bloque */
+.bloque-piezas { display: contents; }
+
+.bloque-pieza {
+  grid-row: 3;
+  grid-column-end: span 2;
+  align-self: end;
+  padding-top: 40px;
+}
+
+.bloque-pieza:nth-child(2) { grid-column-start: 7; }
+
+.bloque-pieza:first-child {
+  grid-area: 2 / 1 / span 2 / span 5;
+  padding: 0;
+}
 
 .bloque-pieza img,
 .bloque-pieza video {
@@ -145,45 +171,17 @@
   height: auto;
 }
 
-/* Cada pieza baja un poco más que la anterior */
-.escalera .bloque-pieza:nth-child(2) { margin-top: 5vw; }
-.escalera .bloque-pieza:nth-child(3) { margin-top: 10vw; }
-.escalera .bloque-pieza:nth-child(4) { margin-top: 15vw; }
-
-/* Una pieza grande y tres pequeñas */
-.grande-izquierda .bloque-pieza:nth-child(1) { grid-column: 1 / span 6; grid-row: 1 / span 2; }
-.grande-izquierda .bloque-pieza:nth-child(2) { grid-column: 7 / span 3; margin-top: 11vw; }
-.grande-izquierda .bloque-pieza:nth-child(3) { grid-column: 10 / span 3; margin-top: 11vw; }
-.grande-izquierda .bloque-pieza:nth-child(4) { grid-column: 10 / span 3; }
-
-.grande-derecha .bloque-pieza:nth-child(1) { grid-column: 7 / span 6; grid-row: 1 / span 2; }
-.grande-derecha .bloque-pieza:nth-child(2) { grid-column: 1 / span 3; grid-row: 1; margin-top: 11vw; }
-.grande-derecha .bloque-pieza:nth-child(3) { grid-column: 4 / span 3; grid-row: 1; margin-top: 11vw; }
-.grande-derecha .bloque-pieza:nth-child(4) { grid-column: 1 / span 3; grid-row: 2; }
-
-.bloque-texto {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--hueco);
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--linea);
+.bloque-pieza:first-child img,
+.bloque-pieza:first-child video {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
-.bloque-texto h3 {
-  grid-column: span 6;
-  font-size: clamp(18px, 1.6vw, 26px);
-  line-height: 1.1;
-}
-
-.bloque-texto p {
-  grid-column: span 4;
-  margin: 0;
-}
-
-.bloque-texto .ver-mas {
-  grid-column: span 2;
-  justify-self: end;
+/* Los pares, al revés (en móvil todos van igual) */
+@media (min-width: 601px) {
+  .bloque:nth-of-type(even) .bloque-texto { grid-column-start: 2; }
+  .bloque:nth-of-type(even) .bloque-pieza:first-child { grid-column-start: 8; }
+  .bloque:nth-of-type(even) .bloque-pieza:nth-child(2) { grid-column-start: 1; }
 }
 
 /* ------ Tablet vertical ------ */
@@ -194,9 +192,6 @@
 
   .presentacion-texto { grid-column: 5 / -1; }
   .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-  .bloque-texto h3 { grid-column: 1 / -1; }
-  .bloque-texto p { grid-column: span 8; }
-  .bloque-texto .ver-mas { grid-column: span 4; }
 }
 
 /* ------ Móvil ------ */
@@ -226,14 +221,15 @@
 
   .servicios { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
 
-  .bloque-piezas { gap: 12px; }
+  /* Nombre, texto, pieza grande y las tres pequeñas debajo */
+  .bloque {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 12px;
+  }
 
-  /* Dos por fila; la segunda columna baja un poco */
-  .bloque-piezas .bloque-pieza:nth-child(n) { grid-column: span 6; grid-row: auto; margin-top: 0; }
-  .bloque-piezas .bloque-pieza:nth-child(even) { margin-top: 12vw; }
-  .bloque-piezas .bloque-pieza:nth-child(3) { margin-top: -12vw; }
-  .bloque-piezas.fila .bloque-pieza:nth-child(n) { margin-top: 0; }
-
-  .bloque-texto p { grid-column: 1 / -1; }
-  .bloque-texto .ver-mas { grid-column: 1 / -1; justify-self: start; }
+  .bloque h2 { font-size: 20vw; }
+  .bloque-texto { grid-area: 2 / 1 / auto / -1; }
+  .bloque-pieza:nth-child(n) { grid-area: 4 / auto / auto / span 1; padding: 0; }
+  .bloque-pieza:nth-child(1) { grid-area: 3 / 1 / auto / -1; }
 }
