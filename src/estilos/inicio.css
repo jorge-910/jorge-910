@@ -135,6 +135,7 @@
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 50% 35%;
 }
 
 .bloque h2 {
