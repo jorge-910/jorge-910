@@ -30,6 +30,12 @@ export default {
       titulo: "Experiencia",
       lista: [
         {
+          titulo: "CaixaBank",
+          fechas: "Oct 2026 — Actualidad",
+          nota: "Vía Buzz Marketing Networks",
+          texto: "Vídeo y motion graphics para campañas de CaixaBank: pantallas de oficina, exterior digital y vídeos formativos. Del storyboard al máster, con adaptaciones a formatos e idiomas e imagen generada con IA.",
+        },
+        {
           titulo: "Thrivin",
           fechas: "Abr 2026 — Actualidad",
           cargo: "Video Editor",
@@ -161,6 +167,12 @@ export default {
     experiencia: {
       titulo: "Experience",
       lista: [
+        {
+          titulo: "CaixaBank",
+          fechas: "Oct 2026 — Present",
+          nota: "Via Buzz Marketing Networks",
+          texto: "Video and motion graphics for CaixaBank campaigns: branch screens, digital out-of-home and training videos. From storyboard to master, with format and language adaptations and AI-generated imagery.",
+        },
         {
           titulo: "Thrivin",
           fechas: "Apr 2026 — Present",
