@@ -5,6 +5,7 @@ import { imageMetadata } from "astro/assets/utils";
 // Una pieza de trabajo: imagen o vídeo.
 //   { imagen: "projectes/x/foto.jpg", alt }
 //   { video: "projectes/x/clip", formato: "9:16", alt }   → usa clip.mp4 y clip.jpg (póster)
+//   Con pie: { es, en }, sale un texto pequeño debajo (solo en la página de proyecto).
 //   Con bucle: true, el vídeo se reproduce solo y sin sonido. Si no, lleva controles.
 // En la home (enHome) se usa la versión ligera del vídeo, en public/img/inici/video/
 const { pieza, idioma, enHome = false } = Astro.props;

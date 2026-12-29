@@ -27,8 +27,20 @@ const siguiente = proyectos[(proyectos.findIndex((p) => p.id === proyecto.id) + 
       proyecto.secciones.map((seccion) => (
         <section class="seccion">
           {seccion.titulo && <h2>{seccion.titulo[idioma]}</h2>}
+          {seccion.texto && <p class="seccion-texto">{seccion.texto[idioma]}</p>}
           <div class={`rejilla ${seccion.rejilla}`}>
-            {seccion.piezas.map((pieza) => <Pieza pieza={pieza} idioma={idioma} />)}
+            {
+              seccion.piezas.map((pieza) =>
+                pieza.pie ? (
+                  <figure>
+                    <Pieza pieza={pieza} idioma={idioma} />
+                    <figcaption>{pieza.pie[idioma]}</figcaption>
+                  </figure>
+                ) : (
+                  <Pieza pieza={pieza} idioma={idioma} />
+                ),
+              )
+            }
           </div>
         </section>
       ))
