@@ -1,0 +1,74 @@
+/* Animaciones de toda la web.
+   Quien tiene activado "reducir movimiento" en su dispositivo no ve ninguna.
+   Las de scroll solo funcionan en navegadores que las admiten; en el resto, todo se ve quieto. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ------ Paso de una página a otra: fundido corto ------ */
+
+  @view-transition { navigation: auto; }
+
+  /* ------ Al cargar: el titular sube y la imagen se destapa ------ */
+
+  .titular .linea,
+  .portada-datos,
+  .ficha h1,
+  .ficha-texto,
+  .entrada { animation: subir 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  .titular .linea:nth-child(2) { animation-delay: 0.12s; }
+
+  .portada-datos,
+  .ficha-texto,
+  .entrada { animation-delay: 0.25s; }
+
+  .ficha-foto { animation: destapar 1s cubic-bezier(0.7, 0, 0.2, 1) both; }
+
+  /* ------ Al hacer scroll: los nombres entran de lado y las piezas, desde abajo ------ */
+
+  @supports (animation-timeline: view()) {
+    .bloque h2,
+    .seccion h2,
+    .experiencia h2,
+    .fortalezas h2 {
+      animation: entrar-de-lado linear both;
+      animation-range: entry 0% cover 35%;
+    }
+
+    .bloque-pieza {
+      --baja: 40px; /* cuánto más abajo empieza cada pieza */
+      animation: recolocar linear both;
+      animation-range: entry 0% cover 40%;
+    }
+
+    /* Va aparte a propósito: si se junta con "animation" en la misma regla,
+       al construir la web se comprime mal y deja de funcionar */
+    .bloque h2,
+    .seccion h2,
+    .experiencia h2,
+    .fortalezas h2,
+    .bloque-pieza { animation-timeline: view(); }
+
+    /* En pantallas anchas, las tres pequeñas llegan escalonadas */
+    @media (min-width: 601px) {
+      .bloque-pieza:nth-child(2) { --baja: 60px; }
+      .bloque-pieza:nth-child(3) { --baja: 110px; }
+      .bloque-pieza:nth-child(4) { --baja: 160px; }
+    }
+  }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(0.35em); }
+}
+
+@keyframes destapar {
+  from { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes entrar-de-lado {
+  from { transform: translateX(-0.5em); }
+}
+
+@keyframes recolocar {
+  from { transform: translateY(var(--baja)); }
+}

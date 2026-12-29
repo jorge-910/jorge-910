@@ -23,6 +23,7 @@ npm run build   genera la web final en dist/
 | La estructura de una página | `src/vistas/` |
 | Cabecera, pie, vídeo, bloque de la home | `src/componentes/` |
 | El CSS de cada página | `src/estilos/` |
+| Las animaciones | `src/estilos/animaciones.css` |
 | Imágenes, vídeos y fuentes | `public/` |
 
 ## Añadir un proyecto
@@ -49,5 +50,5 @@ Al subir cambios a `main`, GitHub construye y publica la web. Límite de GitHub 
 
 ## Páginas de proyecto
 
-- En cada archivo de `src/datos/proyectos/`, `color` es el fondo de la cabecera (`ocre`, `terracota`, `salvia` o `azul`) y `portada` la imagen que pisa el nombre.
+- En cada archivo de `src/datos/proyectos/`, `color` es el fondo de la cabecera (`ocre`, `terracota`, `salvia` o `azul`) y `portada` la imagen que va al lado del nombre.
 - El tamaño del nombre se ajusta solo a su longitud. El enlace al siguiente proyecto también sale solo.
