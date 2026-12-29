@@ -2,6 +2,8 @@ export default {
   id: "psc", // ancla en la home: /#psc
   url: "psc", // página: /psc.html
   nombre: "PSC",
+  color: "ocre", // fondo de la cabecera: ocre, terracota, salvia o azul
+  portada: "inici/psc-image-1.webp", // imagen que pisa el nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

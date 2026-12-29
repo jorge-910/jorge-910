@@ -2,6 +2,8 @@ export default {
   id: "brand", // ancla en la home: /#brand
   url: "brand-design", // página: /brand-design.html
   nombre: "Brand",
+  color: "terracota", // fondo de la cabecera: ocre, terracota, salvia o azul
+  portada: "projectes/brand/argent_00.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

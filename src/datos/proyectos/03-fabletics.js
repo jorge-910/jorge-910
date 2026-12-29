@@ -2,6 +2,8 @@ export default {
   id: "fabletics", // ancla en la home: /#fabletics
   url: "fabletics", // página: /fabletics.html
   nombre: "Fabletics",
+  color: "azul", // fondo de la cabecera: ocre, terracota, salvia o azul
+  portada: "projectes/fabletics/fabletics_home_01.webp", // imagen que pisa el nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

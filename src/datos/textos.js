@@ -10,6 +10,7 @@ export const contacto = {
 export const textos = {
   es: {
     menu: { inicio: "Home", trabajos: "Work", about: "About" },
+    siguiente: "Siguiente proyecto",
     accesibilidad: {
       logo: "Jorge Carrillo — inicio",
       navegacion: "Navegación principal",
@@ -54,6 +55,7 @@ export const textos = {
 
   en: {
     menu: { inicio: "Home", trabajos: "Work", about: "About" },
+    siguiente: "Next project",
     accesibilidad: {
       logo: "Jorge Carrillo — home",
       navegacion: "Main navigation",

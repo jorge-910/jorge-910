@@ -1,4 +1,7 @@
 ---
+import { readFile } from "node:fs/promises";
+import { imageMetadata } from "astro/assets/utils";
+
 // Una pieza de trabajo: imagen o vídeo.
 //   { imagen: "projectes/x/foto.jpg", alt }
 //   { video: "projectes/x/clip", formato: "9:16", alt }   → usa clip.mp4 y clip.jpg (póster)
@@ -15,6 +18,9 @@ const medidas = {
 };
 
 const alt = pieza.alt[idioma];
+// Medidas reales de la imagen, para que el navegador le reserve el hueco
+const medidasImagen = pieza.imagen && (await imageMetadata(await readFile(`public/img/${pieza.imagen}`)));
+
 let video;
 if (pieza.video) {
   if (!medidas[pieza.formato]) throw new Error(`Formato desconocido en ${pieza.video}: ${pieza.formato}`);
@@ -31,7 +37,7 @@ if (pieza.video) {
 }
 ---
 
-{pieza.imagen && <img src={`/img/${pieza.imagen}`} alt={alt} loading="lazy" decoding="async" />}
+{pieza.imagen && <img src={`/img/${pieza.imagen}`} alt={alt} width={medidasImagen.width} height={medidasImagen.height} loading="lazy" decoding="async" />}
 {
   video && video.bucle && (
     <video class={video.formato} data-src={video.src} poster={video.poster} width={video.ancho} height={video.alto}

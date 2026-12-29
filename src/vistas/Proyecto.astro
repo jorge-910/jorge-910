@@ -2,35 +2,39 @@
 import "../estilos/proyecto.css";
 import Base from "../plantillas/Base.astro";
 import Pieza from "../componentes/Pieza.astro";
+import { textos } from "../datos/textos.js";
+import { proyectos } from "../datos/proyectos.js";
+import { ruta } from "../datos/rutas.js";
 
 const { proyecto, idioma } = Astro.props;
 const t = proyecto[idioma];
-// Sin título de sección arriba, las piezas necesitan separarse de la cabecera
-const sinTitulo = !proyecto.secciones[0].titulo;
+const siguiente = proyectos[(proyectos.findIndex((p) => p.id === proyecto.id) + 1) % proyectos.length];
 ---
 
 <Base idioma={idioma} pagina={proyecto.url} titulo={t.tituloSeo} descripcion={t.descripcionSeo}>
   <main class="proyecto">
-    <div class="proyecto-ficha">
-      <div class="proyecto-textos">
-        <h1>{proyecto.nombre}</h1>
+    <header class="ficha" style={`--color: var(--${proyecto.color}); --letras: ${proyecto.nombre.length}`}>
+      <img class="ficha-foto" src={`/img/${proyecto.portada}`} alt="" fetchpriority="high" />
+      <h1>{proyecto.nombre}</h1>
+      <div class="ficha-texto">
         {t.texto.map((parrafo) => <p set:html={parrafo} />)}
       </div>
-    </div>
+    </header>
 
-    <div class:list={["proyecto-piezas", { "sin-titulo": sinTitulo }]}>
-      <div class="proyecto-columna">
-        {
-          proyecto.secciones.map((seccion) => (
-            <section class={`seccion rejilla-${seccion.rejilla}`}>
-              {seccion.titulo && <h2>{seccion.titulo[idioma]}</h2>}
-              <div class="rejilla">
-                {seccion.piezas.map((pieza) => <Pieza pieza={pieza} idioma={idioma} />)}
-              </div>
-            </section>
-          ))
-        }
-      </div>
-    </div>
+    {
+      proyecto.secciones.map((seccion) => (
+        <section class="seccion">
+          {seccion.titulo && <h2>{seccion.titulo[idioma]}</h2>}
+          <div class={`rejilla ${seccion.rejilla}`}>
+            {seccion.piezas.map((pieza) => <Pieza pieza={pieza} idioma={idioma} />)}
+          </div>
+        </section>
+      ))
+    }
+
+    <a class="siguiente" href={ruta(siguiente.url, idioma)} style={`--letras: ${siguiente.nombre.length}`}>
+      <span>{textos[idioma].siguiente}</span>
+      <strong>{siguiente.nombre}</strong>
+    </a>
   </main>
 </Base>

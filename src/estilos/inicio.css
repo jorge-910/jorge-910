@@ -2,10 +2,7 @@
 
 .inicio { padding-top: var(--alto-cabecera); }
 
-/* ------ Portada ------
-   Capas, de abajo arriba: foto, titular negro y el mismo titular en crema.
-   El crema solo aparece sobre el cuerpo y la sombra, gracias a una máscara con
-   la misma medida y posición que la foto. */
+/* ------ Portada: la foto a la derecha y el titular por encima ------ */
 
 .portada {
   --alto: clamp(48vw, calc(100svh - var(--alto-cabecera)), 62vw);
@@ -38,15 +35,6 @@
   display: grid;
   align-content: end;
   padding: 0 var(--borde) 24px;
-}
-
-.portada-inversa {
-  color: var(--crema);
-  pointer-events: none;
-  user-select: none;
-  clip-path: inset(0 0 0 var(--corte));
-  -webkit-mask: url("/img/retrato-inicio-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
-  mask: url("/img/retrato-inicio-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
 }
 
 .titular {
@@ -157,9 +145,6 @@
   height: auto;
 }
 
-/* Reserva el hueco mientras carga la imagen */
-.bloque-pieza img { aspect-ratio: auto 4 / 5; }
-
 /* Cada pieza baja un poco más que la anterior */
 .escalera .bloque-pieza:nth-child(2) { margin-top: 5vw; }
 .escalera .bloque-pieza:nth-child(3) { margin-top: 10vw; }
@@ -229,11 +214,6 @@
   .portada-texto {
     align-content: start;
     padding-top: 5vw;
-  }
-
-  .portada-inversa {
-    -webkit-mask-image: url("/img/retrato-inicio-movil-mascara.webp");
-    mask-image: url("/img/retrato-inicio-movil-mascara.webp");
   }
 
   .titular { font-size: 32vw; }

@@ -2,6 +2,8 @@ export default {
   id: "cocunat", // ancla en la home: /#cocunat
   url: "cocunat", // página: /cocunat.html
   nombre: "Cocunat",
+  color: "salvia", // fondo de la cabecera: ocre, terracota, salvia o azul
+  portada: "projectes/cocunat/cocunat_brand_04.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

@@ -45,13 +45,6 @@
 
   /* Margen lateral que centra el contenido en pantallas grandes */
   --lateral: max(var(--margen), calc((100% - var(--ancho-max)) / 2));
-
-  /* En tablet y móvil, las piezas se salen del margen hasta el borde */
-  --sangrado: 0px;
-}
-
-@media (max-width: 1024px) {
-  :root { --sangrado: calc(var(--margen) * -1); }
 }
 
 @media (max-width: 850px) {

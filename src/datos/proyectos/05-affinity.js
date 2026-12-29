@@ -2,6 +2,8 @@ export default {
   id: "affinity", // ancla en la home: /#affinity
   url: "affinity", // página: /affinity.html
   nombre: "Affinity Petcare",
+  color: "salvia", // fondo de la cabecera: ocre, terracota, salvia o azul
+  portada: "projectes/anuncis/01_ANUNCIOS_TI.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
   // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"

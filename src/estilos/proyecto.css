@@ -1,80 +1,100 @@
-/* Página de proyecto: piezas a la izquierda y ficha fija a la derecha */
+/* Página de proyecto: ficha, secciones de piezas y enlace al siguiente */
 
-.proyecto-piezas,
-.proyecto-ficha {
-  display: grid;
-  grid-template-columns: minmax(0, 700fr) minmax(0, 380fr);
-  gap: 60px;
-  padding-inline: var(--lateral);
-}
+.proyecto { padding-top: var(--alto-cabecera); }
 
-.proyecto-piezas {
+/* Tamaño del nombre: cuantas más letras, más pequeño, para que quepa en una línea */
+.ficha,
+.siguiente { --cuerpo-nombre: min(22.5vw, calc(188vw / var(--letras))); }
+
+/* ------ Ficha: el nombre pisa la imagen ------ */
+
+.ficha {
   position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  pointer-events: none; /* deja seleccionar el texto de la ficha, que queda debajo */
-}
-
-.proyecto-piezas.sin-titulo { margin-top: var(--alto-cabecera); }
-
-.proyecto-columna {
-  margin-left: var(--sangrado);
-  pointer-events: auto;
-}
-
-.proyecto-ficha {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-}
-
-.proyecto-textos {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: var(--alto-cabecera);
-}
-
-/* ------ Secciones ------ */
-
-.seccion h2 { padding-top: var(--alto-cabecera); }
-
-.seccion img {
-  width: 100%;
-  height: auto;
-  margin-block: 8px;
-}
-
-.seccion video {
-  width: 100%;
-  height: auto;
-  margin-top: 64px;
-}
-
-/* rejilla: "ancho" → una pieza por fila */
-.rejilla-ancho img { margin-block: 20px; }
-
-/* rejilla: "verticales" → tres por fila */
-.rejilla-verticales .rejilla {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--hueco);
-  margin-top: 24px;
+  min-height: 46vw;
+  padding: 3vw var(--borde) 1.4vw;
+  background-color: var(--color);
 }
 
-/* rejilla: "dos-columnas" → vídeos cuadrados o 4:5 */
-.rejilla-dos-columnas .rejilla {
+.ficha-foto {
+  position: absolute;
+  top: 3vw;
+  right: var(--borde);
+  width: 30vw;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.ficha h1 {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  margin-left: -0.04em;
+  font-size: var(--cuerpo-nombre);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.ficha-texto {
+  grid-area: 1 / 1;
+  align-self: start;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--hueco);
-  align-items: start;
+  width: 48vw;
 }
 
-.rejilla-verticales video,
-.rejilla-dos-columnas video {
-  max-width: 320px;
+.ficha-texto p { margin: 0; }
+
+/* ------ Secciones ------ */
+
+.seccion { padding: clamp(56px, 7vw, 120px) var(--borde) 0; }
+
+.seccion h2 {
+  margin-bottom: clamp(20px, 2.6vw, 44px);
+  font-size: clamp(38px, 6vw, 110px);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.rejilla {
+  display: grid;
+  align-items: start;
+  gap: var(--hueco);
+}
+
+.rejilla img,
+.rejilla video {
+  width: 100%;
+  height: auto;
+}
+
+/* rejilla: "ancho" → una pieza a todo el ancho y dos debajo, y vuelta a empezar */
+.ancho { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.ancho > :nth-child(3n + 1),
+.ancho > :last-child:nth-child(3n + 2) { grid-column: 1 / -1; }
+
+/* rejilla: "verticales" → vídeos 9:16, cuatro por fila */
+.verticales { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* si son justo cinco, todos en una fila */
+@media (min-width: 851px) {
+  .verticales:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* rejilla: "dos-columnas" → vídeos cuadrados o 4:5: dos arriba y tres debajo */
+.dos-columnas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dos-columnas > * { grid-column: span 2; }
+.dos-columnas > :nth-child(5n + 1),
+.dos-columnas > :nth-child(5n + 2) { grid-column: span 3; }
+
+/* rejilla: "estaticos" → imágenes cuadradas, tres por fila */
+.estaticos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.estaticos img {
+  aspect-ratio: 1;
   object-fit: cover;
 }
 
@@ -82,47 +102,61 @@
 .formato-4-5 { aspect-ratio: 4 / 5; }
 .formato-1-1 { aspect-ratio: 1; }
 
-/* rejilla: "estaticos" → imágenes cuadradas de dos en dos */
-.rejilla-estaticos .rejilla {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--hueco);
+.rejilla video { object-fit: cover; }
+
+/* ------ Siguiente proyecto ------ */
+
+.siguiente {
+  display: block;
+  margin-top: clamp(72px, 9vw, 160px);
+  padding: 18px var(--borde) 0;
+  border-top: 1px solid var(--linea);
 }
 
-.rejilla-estaticos img {
-  aspect-ratio: 1;
-  object-fit: cover;
+.siguiente strong {
+  display: block;
+  margin: 0.1em 0 0 -0.04em;
+  font-size: var(--cuerpo-nombre);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.siguiente:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.08em;
 }
 
 /* ------ Tablet vertical ------ */
 
 @media (max-width: 850px) {
-  .proyecto-piezas,
-  .proyecto-ficha { gap: 40px; }
-
-  .rejilla-verticales .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ficha { min-height: 58vw; }
+  .ficha-foto { width: 36vw; }
+  .ficha-texto { width: 52vw; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .verticales { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* ------ Móvil: la ficha va arriba y las piezas debajo ------ */
+/* ------ Móvil: imagen, nombre y texto debajo ------ */
 
 @media (max-width: 600px) {
-  .proyecto-piezas,
-  .proyecto-ficha { grid-template-columns: minmax(0, 1fr); }
-
-  .proyecto-ficha {
-    position: static;
-    height: auto;
-    margin-bottom: 50px;
+  .ficha {
+    grid-template-rows: 88vw auto;
+    padding-block: 15px 28px;
   }
 
-  .proyecto-textos { grid-column: 1; }
+  .ficha-foto { top: 15px; width: 64vw; }
 
-  .proyecto-columna { margin-left: 0; }
+  .ficha-texto {
+    grid-area: 2 / 1;
+    width: auto;
+    margin-top: 24px;
+  }
 
-  .rejilla-verticales .rejilla,
-  .rejilla-dos-columnas .rejilla,
-  .rejilla-estaticos .rejilla { grid-template-columns: minmax(0, 1fr); }
+  .rejilla { gap: 12px; }
 
-  .rejilla-verticales video,
-  .rejilla-dos-columnas video { max-width: none; }
+  .ancho { grid-template-columns: minmax(0, 1fr); }
+
+  .verticales,
+  .estaticos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
