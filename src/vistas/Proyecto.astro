@@ -8,12 +8,14 @@ import { ruta } from "../datos/rutas.js";
 
 const { proyecto, idioma } = Astro.props;
 const t = proyecto[idioma];
+// Letras de la palabra más larga del nombre: de ahí sale su tamaño
+const letras = Math.max(...proyecto.nombre.split(" ").map((palabra) => palabra.length));
 const siguiente = proyectos[(proyectos.findIndex((p) => p.id === proyecto.id) + 1) % proyectos.length];
 ---
 
 <Base idioma={idioma} pagina={proyecto.url} titulo={t.tituloSeo} descripcion={t.descripcionSeo}>
   <main class="proyecto">
-    <header class="ficha" style={`--color: var(--${proyecto.color}); --letras: ${proyecto.nombre.length}`}>
+    <header class="ficha" style={`--color: var(--${proyecto.color}); --letras: ${letras}`}>
       <img class="ficha-foto" src={`/img/${proyecto.portada}`} alt="" fetchpriority="high" />
       <h1>{proyecto.nombre}</h1>
       <div class="ficha-texto">

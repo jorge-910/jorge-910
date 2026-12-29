@@ -2,47 +2,38 @@
 
 .proyecto { padding-top: var(--alto-cabecera); }
 
-/* Tamaño del nombre: cuantas más letras, más pequeño, para que quepa en una línea */
-.ficha,
-.siguiente { --cuerpo-nombre: min(22.5vw, calc(188vw / var(--letras))); }
-
-/* ------ Ficha: el nombre pisa la imagen ------ */
+/* ------ Ficha: nombre y texto a la izquierda, imagen a la derecha ------ */
 
 .ficha {
-  position: relative;
   display: grid;
-  min-height: 46vw;
-  padding: 3vw var(--borde) 1.4vw;
+  grid-template-columns: minmax(0, 1fr) 30vw;
+  grid-template-rows: auto 1fr;
+  gap: var(--hueco);
+  padding: 3vw var(--borde);
   background-color: var(--color);
 }
 
+.ficha h1 {
+  margin-left: -0.04em;
+  /* cuantas más letras, más pequeño, para que quepa en su columna */
+  font-size: min(14.8vw, calc(104vw / var(--letras)));
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
 .ficha-foto {
-  position: absolute;
-  top: 3vw;
-  right: var(--borde);
-  width: 30vw;
+  grid-area: 1 / 2 / span 2;
+  width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
 
-.ficha h1 {
-  position: relative;
-  grid-area: 1 / 1;
-  align-self: end;
-  margin-left: -0.04em;
-  font-size: var(--cuerpo-nombre);
-  letter-spacing: -0.03em;
-  line-height: 0.95;
-  white-space: nowrap;
-}
-
 .ficha-texto {
-  grid-area: 1 / 1;
-  align-self: start;
+  align-self: end;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--hueco);
-  width: 48vw;
+  max-width: 50vw;
 }
 
 .ficha-texto p { margin: 0; }
@@ -116,7 +107,7 @@
 .siguiente strong {
   display: block;
   margin: 0.1em 0 0 -0.04em;
-  font-size: var(--cuerpo-nombre);
+  font-size: min(22.5vw, calc(188vw / var(--letras)));
   letter-spacing: -0.03em;
   line-height: 0.95;
   white-space: nowrap;
@@ -131,27 +122,21 @@
 /* ------ Tablet vertical ------ */
 
 @media (max-width: 850px) {
-  .ficha { min-height: 58vw; }
-  .ficha-foto { width: 36vw; }
-  .ficha-texto { width: 52vw; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ficha-texto { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .verticales { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* ------ Móvil: imagen, nombre y texto debajo ------ */
+/* ------ Móvil: nombre, imagen y texto, uno debajo de otro ------ */
 
 @media (max-width: 600px) {
   .ficha {
-    grid-template-rows: 88vw auto;
-    padding-block: 15px 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 24px 28px;
   }
 
-  .ficha-foto { top: 15px; width: 64vw; }
-
-  .ficha-texto {
-    grid-area: 2 / 1;
-    width: auto;
-    margin-top: 24px;
-  }
+  .ficha h1 { font-size: min(22.5vw, calc(188vw / var(--letras))); }
+  .ficha-foto { grid-area: auto; }
+  .ficha-texto { max-width: none; }
 
   .rejilla { gap: 12px; }
 
