@@ -32,6 +32,7 @@ export default {
         {
           titulo: "CaixaBank",
           fechas: "Oct 2026 — Actualidad",
+          cargo: "Motion Art Director",
           nota: "Vía Buzz Marketing Networks",
           texto: "Vídeo y motion graphics para campañas de CaixaBank: pantallas de oficina, exterior digital y vídeos formativos. Del storyboard al máster, con adaptaciones a formatos e idiomas e imagen generada con IA.",
         },
