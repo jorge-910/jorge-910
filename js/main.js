@@ -93,5 +93,46 @@ function navegacionScroll() {
   });
 })();
 
+/* ---- 4. Vídeos en bucle: se cargan al acercarse y se pausan al salir ---- */
+(function () {
+  var videos = document.querySelectorAll("video[data-autoplay]");
+  if (!videos.length) return;
+
+  function carga(video) {
+    if (video.dataset.src) {
+      video.src = video.dataset.src;
+      delete video.dataset.src;
+    }
+  }
+
+  /* Con "reducir movimiento" activo no se reproducen solos: se ofrecen controles */
+  var menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (menosMovimiento || !("IntersectionObserver" in window)) {
+    videos.forEach(function (video) {
+      carga(video);
+      video.controls = true;
+    });
+    return;
+  }
+
+  var observador = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      var video = entrada.target;
+      if (entrada.isIntersecting) {
+        carga(video);
+        var reproduccion = video.play();
+        if (reproduccion) reproduccion.catch(function (error) {
+          /* Solo si el navegador bloquea la reproducción; una pausa por scroll no cuenta */
+          if (error.name === "NotAllowedError") video.controls = true;
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, { rootMargin: "200px 0px" });
+
+  videos.forEach(function (video) { observador.observe(video); });
+})();
+
 /* ---- Init ---- */
 navegacionScroll();

@@ -1056,3 +1056,28 @@ footer .container p:hover {
   transition-property: opacity;
   transition-duration: 0.4s;
 }
+
+/* ------ MEDIOS: reservar el espacio antes de cargar ------ */
+
+.treball video,
+.seccio video {
+  height: auto;
+}
+
+/* Que la cabecera fija no tape la sección al llegar desde un enlace */
+.categoria {
+  scroll-margin-top: 80px;
+}
+
+/* ------ 404 ------ */
+
+.pagina-error {
+  min-height: calc(100vh - 180px);
+  max-width: 1140px;
+  margin: 70px auto 0;
+  padding: 80px 24px 0;
+}
+
+.pagina-error a {
+  text-decoration: underline;
+}
