@@ -1,5 +1,5 @@
 ---
-// Bloque de un proyecto en la home: nombre, cuatro piezas, texto y enlace.
+// Bloque de un proyecto en la home: nombre, texto, enlace y cuatro piezas.
 import Pieza from "./Pieza.astro";
 import { ruta } from "../datos/rutas.js";
 
@@ -7,9 +7,14 @@ const { proyecto, idioma } = Astro.props;
 const t = proyecto.home[idioma];
 ---
 
-<section class="bloque" id={proyecto.id}>
-  <h2>{t.titulo}</h2>
-  <div class:list={["bloque-piezas", proyecto.home.montaje]}>
+<section class="bloque" id={proyecto.id} style={`--color: var(--${proyecto.color})`}>
+  <div class="bloque-texto">
+    <h2>{t.titulo}</h2>
+    {t.subtitulo && <h3>{t.subtitulo}</h3>}
+    <p>{t.texto}</p>
+    <a class="ver-mas" href={ruta(proyecto.url, idioma)} aria-label={`${t.enlace}: ${t.titulo}`}>{t.enlace}</a>
+  </div>
+  <div class="bloque-piezas">
     {
       proyecto.home.piezas.map((pieza) => (
         <div class="bloque-pieza">
@@ -17,10 +22,5 @@ const t = proyecto.home[idioma];
         </div>
       ))
     }
-  </div>
-  <div class="bloque-texto">
-    {t.subtitulo && <h3>{t.subtitulo}</h3>}
-    <p>{t.texto}</p>
-    <a class="ver-mas" href={ruta(proyecto.url, idioma)} aria-label={`${t.enlace}: ${t.titulo}`}>{t.enlace}</a>
   </div>
 </section>
