@@ -1,45 +1,224 @@
-/* About: currículum en tres columnas y contacto */
+/* About: portada, texto, experiencia, fortalezas, listas y contacto */
 
-.about {
-  min-height: 100vh;
-  padding-top: var(--alto-cabecera);
-  padding-inline: var(--lateral);
+.about { padding-top: var(--alto-cabecera); }
+
+.about > section,
+.cv-listas { padding: clamp(56px, 7vw, 120px) var(--borde); }
+
+.about > section > h2,
+.cv-listas h2 {
+  font-size: clamp(40px, 7.4vw, 136px);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
-.about-columnas {
+/* ------ Portada: la palabra pisa el retrato ------ */
+
+.about-portada {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: min(calc(88svh - var(--alto-cabecera)), 52vw);
+  padding-inline: var(--borde);
+  background-color: var(--salvia);
+  overflow: hidden;
+}
+
+.about-foto {
+  position: absolute;
+  top: 5%;
+  right: -3vw;
+  height: 138%; /* más grande que la caja: se recorta por abajo */
+}
+
+.about-foto img {
+  width: auto;
+  height: 100%;
+}
+
+.about-portada h1 {
+  position: relative;
+  margin: 0 0 -0.02em -0.02em;
+  font-size: min(31vw, 62svh);
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+/* ------ Sobre mí ------ */
+
+.sobre-mi {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 80px) var(--hueco);
+}
+
+.entrada {
+  grid-column: 1 / span 11;
+  margin: 0;
+  font-size: clamp(24px, 3.5vw, 64px);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.sobre-mi-texto {
+  grid-column: 4 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-inline: var(--sangrado);
+  gap: var(--hueco);
 }
 
-.about-contacto { margin-top: 50px; }
+.sobre-mi-texto p { margin: 0; }
 
-/* Las cajas de contacto se ajustan al texto, para que el correo no se salga */
-.about-datos { grid-template-columns: repeat(2, max-content); }
+/* ------ Experiencia: una fila por puesto ------ */
 
-.about-datos .about-caja { min-width: 280px; }
+.experiencia ul { margin-top: clamp(28px, 4vw, 64px); }
 
-.about-caja {
-  padding: 20px;
-  border: 1px solid var(--linea);
+.puesto {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--hueco);
+  padding-block: 18px clamp(24px, 2.6vw, 44px);
+  border-top: 1px solid var(--linea);
 }
 
-.about-caja h3,
-.about-caja h4 { color: var(--linea); }
+.puesto-fechas {
+  grid-column: span 2;
+  margin: 0;
+}
 
-.about-caja h3 { margin-bottom: 15px; }
+.puesto h3 {
+  grid-column: 3 / span 6;
+  font-size: clamp(30px, 4.6vw, 84px);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
 
-.cv-fechas {
+.puesto-detalle { grid-column: 9 / -1; }
+
+.puesto-detalle h4 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.puesto-detalle p { margin: 0; }
+
+/* ------ Fortalezas ------ */
+
+.fortalezas { background-color: var(--ocre); }
+
+.fortalezas ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hueco);
+  margin-top: clamp(32px, 5vw, 80px);
+}
+
+.fortalezas li {
+  padding-top: 14px;
+  border-top: 1px solid var(--tinta);
+}
+
+.fortalezas h3 {
+  margin-bottom: 10px;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.1;
+}
+
+.fortalezas p { margin: 0; }
+
+/* ------ Skills, formación e idiomas ------ */
+
+.cv-listas {
+  display: grid;
+  grid-template-columns: 6fr 3fr 3fr;
+  gap: clamp(48px, 5vw, 80px) var(--hueco);
+}
+
+.cv-listas h2 { font-size: clamp(32px, 3.4vw, 60px); }
+
+.cv-listas ul { margin-top: 24px; }
+
+.cv-listas li {
+  padding-block: 14px 24px;
+  border-top: 1px solid var(--linea);
+}
+
+.cv-listas h3 {
+  margin-bottom: 6px;
+  font-size: clamp(18px, 1.4vw, 24px);
+  line-height: 1.15;
+}
+
+.cv-listas h4 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.cv-listas p { margin: 0; }
+
+/* En skills: nombre a la izquierda, herramientas y texto a la derecha */
+.cv-skills li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--hueco);
+}
+
+.cv-skills h3 { grid-row: span 2; }
+
+/* ------ Contacto ------ */
+
+.contacto { border-top: 1px solid var(--linea); }
+
+.contacto-correo {
   display: block;
-  font-size: 0.75em;
+  margin-block: clamp(24px, 3vw, 48px) 16px;
+  font-size: clamp(22px, 6.7vw, 150px);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
+
+.contacto-correo:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.contacto p { margin: 0; }
+
+/* ------ Tablet vertical ------ */
 
 @media (max-width: 850px) {
-  .about-columnas,
-  .about-datos { grid-template-columns: minmax(0, 1fr); }
+  .about-portada { height: 74vw; }
+  .about-portada h1 { font-size: 31vw; }
+
+  .entrada,
+  .sobre-mi-texto { grid-column: 1 / -1; }
+
+  .puesto-fechas { grid-column: 1 / -1; }
+  .puesto h3 { grid-column: 1 / span 6; }
+  .puesto-detalle { grid-column: 7 / -1; }
+
+  .fortalezas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+
+  .cv-listas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-skills { grid-column: 1 / -1; }
 }
 
-@media (min-width: 601px) and (max-width: 850px) {
-  .about-caja { padding-left: 50px; }
+/* ------ Móvil ------ */
+
+@media (max-width: 600px) {
+  .about-portada { height: 112vw; }
+  .about-portada h1 { font-size: 30.5vw; }
+  .about-foto { right: -22vw; height: 108%; }
+
+  .sobre-mi-texto,
+  .fortalezas ul { grid-template-columns: minmax(0, 1fr); }
+
+  .puesto { row-gap: 10px; }
+  .puesto h3 { grid-column: 1 / -1; }
+  .puesto-detalle { grid-column: 3 / -1; }
+
+  .cv-listas { grid-template-columns: minmax(0, 1fr); }
+  .cv-skills li { display: block; }
 }

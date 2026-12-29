@@ -26,42 +26,39 @@ const persona = {
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(persona)} />
 
   <main class="inicio">
-    <div class="portada">
-      <div class="portada-interior">
-        <div class="portada-titular">
-          <h1>{t.titular}</h1>
-          <h2>{t.cargo}</h2>
-          <h5>{contacto.lugar}</h5>
-        </div>
-        <div class="portada-foto">
-          <img src="/img/section-hero.webp" alt={t.retrato} width="1440" height="550" fetchpriority="high" />
-        </div>
-        <section class="presentacion">
-          <div class="presentacion-texto">
-            <h2>{t.presentacion}</h2>
-            <p>{t.texto}</p>
-          </div>
-          <aside class="presentacion-enlace">
-            <h4><a href={ruta("about", idioma)}>{t.masSobreMi}</a></h4>
-          </aside>
-        </section>
-        <section class="servicios">
-          <header class="servicios-titulo">
-            <h4>{t.queHago}</h4>
-          </header>
-          <div class="servicios-lista">
-            {
-              t.servicios.map((servicio) => (
-                <article class="servicio">
-                  <h3>{servicio.titulo}</h3>
-                  <p>{servicio.texto}</p>
-                </article>
-              ))
-            }
-          </div>
-        </section>
+    <section class="portada">
+      <div class="portada-foto">
+        <img src="/img/retrato-trama.webp" alt={t.retrato} width="1300" height="1272" fetchpriority="high" />
       </div>
-    </div>
+      <h1>
+        {t.titular.map((linea) => (
+          <span class="linea">{linea.split(" ").map((palabra) => <><span class="palabra">{palabra}</span>{" "}</>)}</span>
+        ))}
+      </h1>
+      <div class="portada-datos">
+        <p><strong>{t.cargo}</strong></p>
+        <p>{contacto.lugar}</p>
+      </div>
+    </section>
+
+    <section class="presentacion">
+      <h2>{t.presentacion}</h2>
+      <div class="presentacion-texto">
+        <p>{t.texto}</p>
+        <a href={ruta("about", idioma)}>{t.masSobreMi}</a>
+      </div>
+    </section>
+
+    <section class="servicios" aria-label={t.queHago}>
+      {
+        t.servicios.map((servicio) => (
+          <article class="servicio">
+            <h3>{servicio.titulo}</h3>
+            <p>{servicio.texto}</p>
+          </article>
+        ))
+      }
+    </section>
 
     {proyectos.map((proyecto) => <BloqueProyecto proyecto={proyecto} idioma={idioma} />)}
   </main>

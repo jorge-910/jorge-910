@@ -40,3 +40,10 @@ La página en los dos idiomas, el bloque de la home y el mapa del sitio se gener
 ## Publicar
 
 Al subir cambios a `main`, GitHub construye y publica la web. Límite de GitHub Pages: 1 GB en total.
+
+## Portada y About
+
+- El titular gigante está en `src/datos/textos.js` (`titular`): cada texto de la lista es una línea.
+- Cada proyecto elige cómo se colocan sus cuatro piezas en la home con `montaje`: `"escalera"`, `"fila"`, `"grande-izquierda"` o `"grande-derecha"`.
+- El retrato es `public/img/retrato-trama.webp`, recortado y con fondo transparente. Para cambiarlo, sustituye ese archivo.
+- Los colores de los fondos salen de `src/estilos/variables.css`.

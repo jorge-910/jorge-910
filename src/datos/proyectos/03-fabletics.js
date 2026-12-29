@@ -4,7 +4,9 @@ export default {
   nombre: "Fabletics",
 
   // Bloque de la home
+  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
+    montaje: "grande-izquierda",
     es: {
       titulo: "Fabletics",
       subtitulo: "Performance Design & UX/UI",

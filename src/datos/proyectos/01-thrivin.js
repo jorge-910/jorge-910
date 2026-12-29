@@ -4,7 +4,9 @@ export default {
   nombre: "Thrivin",
 
   // Bloque de la home
+  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
+    montaje: "escalera",
     es: {
       titulo: "Thrivin",
       subtitulo: "UGC & Demo Vertical Video",

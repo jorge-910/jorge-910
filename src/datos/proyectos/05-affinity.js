@@ -4,7 +4,9 @@ export default {
   nombre: "Affinity Petcare",
 
   // Bloque de la home
+  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
+    montaje: "fila",
     es: {
       titulo: "Affinity",
       subtitulo: "Visual Systems & Graphic Craft",

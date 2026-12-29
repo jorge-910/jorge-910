@@ -21,7 +21,8 @@ export const textos = {
       tituloSeo: "Jorge Carrillo | Senior Creative Technologist · Barcelona",
       descripcionSeo:
         "Portfolio de Jorge Carrillo, Senior Creative Technologist con más de 10 años de experiencia en diseño digital, vídeo, motion graphics e Inteligencia Artificial para marcas globales como Fabletics y Cocunat.",
-      titular: "Hola! Soy Jorge",
+      // Cada línea del titular gigante. En móvil, cada palabra ocupa su propia línea.
+      titular: ["Hola!", "Soy Jorge"],
       cargo: "Senior Creative Technologist",
       retrato: "Retrato de Jorge Carrillo, diseñador y Creative Technologist",
       presentacion: "Intersección entre Diseño, Vídeo e Inteligencia Artificial.",
@@ -64,7 +65,7 @@ export const textos = {
       tituloSeo: "Jorge Carrillo | Senior Creative Technologist · Barcelona",
       descripcionSeo:
         "Portfolio of Jorge Carrillo, Senior Creative Technologist working across digital design, video, motion graphics and generative AI for global brands such as Fabletics and Cocunat.",
-      titular: "Hi, I'm Jorge",
+      titular: ["Hi,", "I'm Jorge"],
       cargo: "Senior Creative Technologist",
       retrato: "Portrait of Jorge Carrillo",
       presentacion: "Intersection of Design, Video, and Artificial Intelligence.",

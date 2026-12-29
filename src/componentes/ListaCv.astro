@@ -1,5 +1,5 @@
 ---
-// Lista del About: experiencia, formación, skills o idiomas.
+// Lista corta del About: skills, formación o idiomas.
 const { titulo, lista } = Astro.props;
 ---
 
@@ -8,10 +8,7 @@ const { titulo, lista } = Astro.props;
   {
     lista.map((item) => (
       <li>
-        <h3>
-          {item.titulo}
-          {item.fechas && <span class="cv-fechas">{item.fechas}</span>}
-        </h3>
+        <h3>{item.titulo}</h3>
         {item.cargo && <h4>{item.cargo}</h4>}
         <p>{item.texto}</p>
       </li>

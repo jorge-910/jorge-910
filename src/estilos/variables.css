@@ -30,7 +30,7 @@
   --linea: #363636;
   --carbon: #2B2B2B;
 
-  /* Colores de acento (de momento sin usar; son para el rediseño) */
+  /* Colores de acento */
   --salvia: #959A88;
   --ocre: #D7A12A;
   --terracota: #C97155;
@@ -39,6 +39,7 @@
   /* Medidas */
   --ancho-max: 1140px;
   --margen: 70px;
+  --borde: clamp(16px, 2.8vw, 56px); /* margen de portada, About, cabecera y pie: van a todo el ancho */
   --alto-cabecera: 70px;
   --hueco: 24px;
 

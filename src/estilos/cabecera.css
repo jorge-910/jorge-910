@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
-  padding-inline: var(--lateral);
+  padding-inline: var(--borde);
   background-color: var(--crema);
   border-bottom: 1px solid var(--linea);
 }

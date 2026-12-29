@@ -18,11 +18,11 @@ export default {
 
     fortalezas: {
       titulo: "Fortalezas",
-      parrafos: [
-        "<strong>Liderazgo y Mentoría:</strong> Experiencia en la <strong>dirección y acompañamiento de diseñadores junior</strong>, fomentando el crecimiento técnico y el desarrollo de un criterio creativo sólido.",
-        "<strong>Diseño Estratégico:</strong> Sólido conocimiento de los <strong>principios del diseño</strong> aplicados al <strong>marketing digital</strong>, con experiencia en contenido orientado a resultados, <strong>A/B testing</strong> y <strong>contenido dinámico</strong>.",
-        "<strong>Gestión de Proyectos:</strong> Alta capacidad para manejar <strong>múltiples proyectos simultáneamente</strong> bajo plazos exigentes, garantizando siempre la coherencia visual y la atención al detalle.",
-        "<strong>Vanguardia Tecnológica:</strong> Implementación eficaz de la <strong>Inteligencia Artificial</strong> en el <strong>workflow audiovisual</strong>, logrando una producción más ágil y creativa sin comprometer la calidad premium.",
+      lista: [
+        { titulo: "Liderazgo y Mentoría", texto: "Experiencia en la <strong>dirección y acompañamiento de diseñadores junior</strong>, fomentando el crecimiento técnico y el desarrollo de un criterio creativo sólido." },
+        { titulo: "Diseño Estratégico", texto: "Sólido conocimiento de los <strong>principios del diseño</strong> aplicados al <strong>marketing digital</strong>, con experiencia en contenido orientado a resultados, <strong>A/B testing</strong> y <strong>contenido dinámico</strong>." },
+        { titulo: "Gestión de Proyectos", texto: "Alta capacidad para manejar <strong>múltiples proyectos simultáneamente</strong> bajo plazos exigentes, garantizando siempre la coherencia visual y la atención al detalle." },
+        { titulo: "Vanguardia Tecnológica", texto: "Implementación eficaz de la <strong>Inteligencia Artificial</strong> en el <strong>workflow audiovisual</strong>, logrando una producción más ágil y creativa sin comprometer la calidad premium." },
       ],
     },
 
@@ -149,11 +149,11 @@ export default {
 
     fortalezas: {
       titulo: "Strengths",
-      parrafos: [
-        "<strong>Leadership & Mentorship:</strong> Experienced in <strong>directing and mentoring junior designers</strong>, fostering technical growth and the development of solid creative judgment.",
-        "<strong>Strategic Design:</strong> Deep understanding of <strong>design principles</strong> applied to <strong>digital marketing</strong>, with experience in results-oriented content, <strong>A/B testing</strong>, and <strong>dynamic content</strong>.",
-        "<strong>Project Management:</strong> Proven ability to manage <strong>multiple projects simultaneously</strong> under tight deadlines, ensuring visual consistency and meticulous attention to detail.",
-        "<strong>Technological Edge:</strong> Effective implementation of <strong>Artificial Intelligence</strong> in <strong>audiovisual workflows</strong>, achieving faster and more creative production without compromising premium quality.",
+      lista: [
+        { titulo: "Leadership & Mentorship", texto: "Experienced in <strong>directing and mentoring junior designers</strong>, fostering technical growth and the development of solid creative judgment." },
+        { titulo: "Strategic Design", texto: "Deep understanding of <strong>design principles</strong> applied to <strong>digital marketing</strong>, with experience in results-oriented content, <strong>A/B testing</strong>, and <strong>dynamic content</strong>." },
+        { titulo: "Project Management", texto: "Proven ability to manage <strong>multiple projects simultaneously</strong> under tight deadlines, ensuring visual consistency and meticulous attention to detail." },
+        { titulo: "Technological Edge", texto: "Effective implementation of <strong>Artificial Intelligence</strong> in <strong>audiovisual workflows</strong>, achieving faster and more creative production without compromising premium quality." },
       ],
     },
 

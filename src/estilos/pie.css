@@ -4,7 +4,7 @@
   position: relative;
   z-index: 3; /* por encima de la ficha fija de los proyectos */
   margin-top: 80px;
-  padding-inline: var(--lateral);
+  padding-inline: var(--borde);
   background-color: var(--carbon);
 }
 
