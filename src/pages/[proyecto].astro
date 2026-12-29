@@ -1,0 +1,11 @@
+---
+// Crea una página por cada archivo de src/datos/proyectos/
+import Proyecto from "../vistas/Proyecto.astro";
+import { proyectos } from "../datos/proyectos.js";
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({ params: { proyecto: proyecto.url }, props: { proyecto } }));
+}
+---
+
+<Proyecto idioma="es" proyecto={Astro.props.proyecto} />

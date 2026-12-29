@@ -1,0 +1,34 @@
+/* Pie de página */
+
+.pie {
+  position: relative;
+  z-index: 3; /* por encima de la ficha fija de los proyectos */
+  margin-top: 80px;
+  padding-inline: var(--lateral);
+  background-color: var(--carbon);
+}
+
+.pie-interior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100px;
+}
+
+.pie p {
+  color: white;
+  font-weight: 600;
+  opacity: 0.5;
+  transition: opacity 0.4s;
+}
+
+.pie p:hover { opacity: 1; }
+
+@media (max-width: 600px) {
+  .pie-interior {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pie p { margin-block: 3px; }
+}

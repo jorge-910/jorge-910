@@ -1,0 +1,45 @@
+/* About: currículum en tres columnas y contacto */
+
+.about {
+  min-height: 100vh;
+  padding-top: var(--alto-cabecera);
+  padding-inline: var(--lateral);
+}
+
+.about-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-inline: var(--sangrado);
+}
+
+.about-contacto { margin-top: 50px; }
+
+/* Las cajas de contacto se ajustan al texto, para que el correo no se salga */
+.about-datos { grid-template-columns: repeat(2, max-content); }
+
+.about-datos .about-caja { min-width: 280px; }
+
+.about-caja {
+  padding: 20px;
+  border: 1px solid var(--linea);
+}
+
+.about-caja h3,
+.about-caja h4 { color: var(--linea); }
+
+.about-caja h3 { margin-bottom: 15px; }
+
+.cv-fechas {
+  display: block;
+  font-size: 0.75em;
+}
+
+@media (max-width: 850px) {
+  .about-columnas,
+  .about-datos { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+  .about-caja { padding-left: 50px; }
+}

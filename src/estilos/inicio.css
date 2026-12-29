@@ -1,0 +1,148 @@
+/* Home: portada y bloques de proyecto */
+
+.inicio { padding-top: var(--alto-cabecera); }
+
+/* ------ Portada ------ */
+
+.portada {
+  padding-inline: var(--lateral);
+  border-bottom: 1px solid var(--linea);
+}
+
+.portada-interior { border-inline: 1px solid var(--linea); }
+
+.portada-titular { padding: 24px; }
+
+.portada-titular h1 { line-height: 1.1; }
+
+.portada-foto {
+  height: 360px;
+  overflow: hidden;
+}
+
+.portada-foto img {
+  width: 100%;
+  height: auto;
+}
+
+.portada h4 {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+/* Presentación y servicios comparten una rejilla de 6 columnas */
+.presentacion,
+.servicios {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--hueco);
+}
+
+.presentacion-texto {
+  grid-column: span 4;
+  padding: 24px;
+}
+
+.presentacion-enlace {
+  grid-column: span 2;
+  padding: 24px;
+  border-left: 1px solid var(--tinta);
+}
+
+.servicios { border-top: 1px solid var(--tinta); }
+
+.servicios-titulo {
+  grid-column: span 2;
+  padding: 24px;
+  border-right: 1px solid var(--tinta);
+}
+
+.servicios-lista {
+  grid-column: span 4;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--hueco);
+  padding: 24px;
+}
+
+.servicio {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+/* ------ Bloque de proyecto ------ */
+
+.bloque {
+  display: grid;
+  margin-top: 50px;
+  padding-inline: var(--lateral);
+}
+
+.bloque h2 { margin-bottom: 5px; }
+
+.bloque-piezas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hueco);
+  margin-top: 20px;
+  margin-inline: var(--sangrado);
+}
+
+.bloque-pieza {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bloque-pieza img,
+.bloque-pieza video {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ver-mas {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.ver-mas:hover { text-decoration: underline; }
+
+.flecha {
+  width: 12px;
+  height: 12px;
+  margin: 9px 2px 0 4px;
+  border: solid var(--carbon);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+/* ------ Tablet vertical ------ */
+
+@media (max-width: 850px) {
+  .portada-titular { margin: 20px 0 0 24px; }
+  .portada-titular h1 { font-size: 66px; }
+  .portada h4 { font-size: 14px; }
+
+  .presentacion > *,
+  .servicios > * { grid-column: 1 / -1; }
+}
+
+/* ------ Móvil ------ */
+
+@media (max-width: 600px) {
+  .portada-foto { height: 60vw; }
+
+  .portada-foto img {
+    width: 200%;
+    max-width: none;
+    margin-top: -50px;
+  }
+
+  .servicios-lista { grid-template-columns: 1fr; }
+
+  .bloque-piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

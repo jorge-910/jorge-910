@@ -1,0 +1,34 @@
+---
+import { textos } from "../datos/textos.js";
+import { ruta } from "../datos/rutas.js";
+import { proyectos } from "../datos/proyectos.js";
+
+const { idioma, pagina } = Astro.props;
+const { menu, accesibilidad } = textos[idioma];
+const otro = idioma === "es" ? "en" : "es";
+const enlaceIdioma = ruta(pagina === "404" ? "index" : pagina, otro);
+---
+
+<header class="cabecera">
+  <div class="cabecera-interior">
+    <a href={ruta("index", idioma)}>
+      <img src="/img/header-title.svg" alt={accesibilidad.logo} width="220" height="28" />
+    </a>
+    <button class="solo-movil" id="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label={accesibilidad.abrirMenu}>
+      <img src="/img/icono-menu.svg" alt="" width="36" height="36" />
+    </button>
+    <nav class="menu" id="menu" aria-label={accesibilidad.navegacion}>
+      <ul>
+        <li class="menu-cerrar">
+          <button class="solo-movil" id="cerrar-menu" aria-label={accesibilidad.cerrarMenu}>
+            <img src="/img/cierra-menu.svg" alt="" width="48" height="48" />
+          </button>
+        </li>
+        <li><a href={ruta("index", idioma)} aria-current={pagina === "index" ? "page" : undefined}>{menu.inicio}</a></li>
+        <li><a href={`${ruta("index", idioma)}#${proyectos[0].id}`}>{menu.trabajos}</a></li>
+        <li><a href={ruta("about", idioma)} aria-current={pagina === "about" ? "page" : undefined}>{menu.about}</a></li>
+        <li><a href={enlaceIdioma} hreflang={otro} aria-label={accesibilidad.cambiarIdioma}>{otro.toUpperCase()}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

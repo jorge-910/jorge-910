@@ -1,0 +1,45 @@
+---
+import "../estilos/about.css";
+import Base from "../plantillas/Base.astro";
+import ListaCv from "../componentes/ListaCv.astro";
+import cv from "../datos/cv.js";
+import { textos, contacto } from "../datos/textos.js";
+
+const { idioma } = Astro.props;
+const t = cv[idioma];
+const c = textos[idioma].contacto;
+---
+
+<Base idioma={idioma} pagina="about" titulo={t.tituloSeo} descripcion={t.descripcionSeo}>
+  <main class="about">
+    <h1>About</h1>
+    <div class="about-columnas">
+      <section class="about-caja">
+        <h2>{t.sobreMi.titulo}</h2>
+        {t.sobreMi.parrafos.map((parrafo) => <p set:html={parrafo} />)}
+        <h2>{t.fortalezas.titulo}</h2>
+        {t.fortalezas.parrafos.map((parrafo) => <p set:html={parrafo} />)}
+      </section>
+      <section class="about-caja">
+        <ListaCv {...t.experiencia} />
+      </section>
+      <section class="about-caja">
+        <ListaCv {...t.formacion} />
+        <ListaCv {...t.skills} />
+        <ListaCv {...t.idiomas} />
+      </section>
+    </div>
+
+    <h2 class="about-contacto">{c.titulo}</h2>
+    <div class="about-columnas about-datos">
+      <div class="about-caja">
+        <h3>{c.email}</h3>
+        <h4><a href={`mailto:${contacto.email}`}>{contacto.email}</a></h4>
+      </div>
+      <div class="about-caja">
+        <h3>{c.lugar}</h3>
+        <h4>{contacto.lugar}</h4>
+      </div>
+    </div>
+  </main>
+</Base>

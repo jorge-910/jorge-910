@@ -1,0 +1,62 @@
+/* ============================================================
+   Colores, tipografías y medidas. Lo que cambies aquí cambia en toda la web.
+
+   Cortes responsive (CSS no permite variables en @media):
+     1024px  tablet horizontal
+      850px  tablet vertical, aparece el menú de móvil
+      600px  móvil
+   ============================================================ */
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Regular.woff2") format("woff2"),
+       url("/fonts/ClashDisplay-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Semibold.woff2") format("woff2"),
+       url("/fonts/ClashDisplay-Semibold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* Colores base */
+  --crema: #F6F2E8;
+  --tinta: #111111;
+  --linea: #363636;
+  --carbon: #2B2B2B;
+
+  /* Colores de acento (de momento sin usar; son para el rediseño) */
+  --salvia: #959A88;
+  --ocre: #D7A12A;
+  --terracota: #C97155;
+  --azul: #A9B7C6;
+
+  /* Medidas */
+  --ancho-max: 1140px;
+  --margen: 70px;
+  --alto-cabecera: 70px;
+  --hueco: 24px;
+
+  /* Margen lateral que centra el contenido en pantallas grandes */
+  --lateral: max(var(--margen), calc((100% - var(--ancho-max)) / 2));
+
+  /* En tablet y móvil, las piezas se salen del margen hasta el borde */
+  --sangrado: 0px;
+}
+
+@media (max-width: 1024px) {
+  :root { --sangrado: calc(var(--margen) * -1); }
+}
+
+@media (max-width: 850px) {
+  :root { --margen: 50px; }
+}
+
+@media (max-width: 600px) {
+  :root { --margen: 15px; }
+}

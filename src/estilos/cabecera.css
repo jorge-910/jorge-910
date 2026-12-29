@@ -1,0 +1,75 @@
+/* Cabecera fija y menú */
+
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  padding-inline: var(--lateral);
+  background-color: var(--crema);
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera-interior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: calc(var(--alto-cabecera) - 1px);
+}
+
+.cabecera button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu { width: 340px; }
+
+.menu ul {
+  display: flex;
+  justify-content: space-between;
+}
+
+.menu a {
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.menu a:hover { text-decoration: underline; }
+
+@media (min-width: 851px) {
+  .solo-movil { display: none; }
+}
+
+@media (max-width: 850px) {
+  .menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    visibility: hidden;
+    transform: translateY(-101%);
+    transition: transform 0.6s, visibility 0.6s;
+  }
+
+  .menu.abierto {
+    visibility: visible;
+    transform: none;
+    box-shadow: 0 0 23px -8px rgb(0 0 0 / 39%);
+  }
+
+  .menu ul {
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    height: 50vh;
+    background-color: white;
+  }
+
+  .menu-cerrar {
+    position: absolute;
+    top: 8px;
+    right: 24px;
+    transform: scale(0.6);
+  }
+}

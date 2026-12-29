@@ -1,0 +1,46 @@
+---
+// Una pieza de trabajo: imagen o vídeo.
+//   { imagen: "projectes/x/foto.jpg", alt }
+//   { video: "projectes/x/clip", formato: "9:16", alt }   → usa clip.mp4 y clip.jpg (póster)
+//   Con bucle: true, el vídeo se reproduce solo y sin sonido. Si no, lleva controles.
+// En la home (enHome) se usa la versión ligera del vídeo, en public/img/inici/video/
+const { pieza, idioma, enHome = false } = Astro.props;
+
+const medidas = {
+  "9:16": [1080, 1920],
+  "16:9": [1920, 1080],
+  "4:5": [1080, 1350],
+  "3:2": [1920, 1280],
+  "1:1": [1080, 1080],
+};
+
+const alt = pieza.alt[idioma];
+let video;
+if (pieza.video) {
+  if (!medidas[pieza.formato]) throw new Error(`Formato desconocido en ${pieza.video}: ${pieza.formato}`);
+  const [ancho, alto] = medidas[pieza.formato];
+  const nombre = pieza.video.split("/").pop();
+  video = {
+    src: enHome ? `/img/inici/video/${nombre}.mp4` : `/img/${pieza.video}.mp4`,
+    poster: `/img/${pieza.video}.jpg`,
+    ancho,
+    alto,
+    formato: `formato-${pieza.formato.replace(":", "-")}`,
+    bucle: enHome || pieza.bucle,
+  };
+}
+---
+
+{pieza.imagen && <img src={`/img/${pieza.imagen}`} alt={alt} loading="lazy" decoding="async" />}
+{
+  video && video.bucle && (
+    <video class={video.formato} data-src={video.src} poster={video.poster} width={video.ancho} height={video.alto}
+      data-autoplay muted loop playsinline preload="none" aria-label={alt} />
+  )
+}
+{
+  video && !video.bucle && (
+    <video class={video.formato} src={video.src} poster={video.poster} width={video.ancho} height={video.alto}
+      controls playsinline preload="none" aria-label={alt} />
+  )
+}

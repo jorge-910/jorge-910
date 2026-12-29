@@ -1,0 +1,11 @@
+---
+import { contacto } from "../datos/textos.js";
+---
+
+<footer class="pie">
+  <div class="pie-interior">
+    <a href={`mailto:${contacto.email}`}><p>{contacto.email}</p></a>
+    <p>Copyright &copy; {new Date().getFullYear()} Jorge Carrillo</p>
+    <a href={contacto.mapa} target="_blank" rel="noopener noreferrer"><p>Barcelona / Madrid</p></a>
+  </div>
+</footer>

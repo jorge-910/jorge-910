@@ -1,0 +1,56 @@
+---
+// Esqueleto común de todas las páginas: <head>, cabecera, pie y scripts.
+import "../estilos/variables.css";
+import "../estilos/base.css";
+import "../estilos/cabecera.css";
+import "../estilos/pie.css";
+import Cabecera from "../componentes/Cabecera.astro";
+import Pie from "../componentes/Pie.astro";
+import { ruta } from "../datos/rutas.js";
+
+const { idioma, pagina, titulo, descripcion, noindex = false } = Astro.props;
+const absoluta = (i) => new URL(ruta(pagina, i), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+    <meta name="author" content="Jorge Carrillo" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <Fragment>
+          <meta name="description" content={descripcion} />
+          <link rel="canonical" href={absoluta(idioma)} />
+          <link rel="alternate" hreflang="es" href={absoluta("es")} />
+          <link rel="alternate" hreflang="en" href={absoluta("en")} />
+          <link rel="alternate" hreflang="x-default" href={absoluta("es")} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Jorge Carrillo Portfolio" />
+          <meta property="og:url" content={absoluta(idioma)} />
+          <meta property="og:title" content={titulo} />
+          <meta property="og:description" content={descripcion} />
+          <meta property="og:image" content={new URL("/img/section-hero.png", Astro.site).href} />
+          <meta property="og:locale" content={idioma === "en" ? "en_US" : "es_ES"} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </Fragment>
+      )
+    }
+    <link rel="icon" type="image/png" href="/img/jorge_carrillo_favicon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preload" href="/fonts/ClashDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <Cabecera idioma={idioma} pagina={pagina} />
+    <slot />
+    <Pie />
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/videos.js"></script>
+  </body>
+</html>

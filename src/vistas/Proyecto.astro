@@ -1,0 +1,36 @@
+---
+import "../estilos/proyecto.css";
+import Base from "../plantillas/Base.astro";
+import Pieza from "../componentes/Pieza.astro";
+
+const { proyecto, idioma } = Astro.props;
+const t = proyecto[idioma];
+// Sin título de sección arriba, las piezas necesitan separarse de la cabecera
+const sinTitulo = !proyecto.secciones[0].titulo;
+---
+
+<Base idioma={idioma} pagina={proyecto.url} titulo={t.tituloSeo} descripcion={t.descripcionSeo}>
+  <main class="proyecto">
+    <div class="proyecto-ficha">
+      <div class="proyecto-textos">
+        <h1>{proyecto.nombre}</h1>
+        {t.texto.map((parrafo) => <p set:html={parrafo} />)}
+      </div>
+    </div>
+
+    <div class:list={["proyecto-piezas", { "sin-titulo": sinTitulo }]}>
+      <div class="proyecto-columna">
+        {
+          proyecto.secciones.map((seccion) => (
+            <section class={`seccion rejilla-${seccion.rejilla}`}>
+              {seccion.titulo && <h2>{seccion.titulo[idioma]}</h2>}
+              <div class="rejilla">
+                {seccion.piezas.map((pieza) => <Pieza pieza={pieza} idioma={idioma} />)}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,9 @@
+/* Página 404 */
+
+.error {
+  min-height: calc(100vh - 180px);
+  padding-top: 150px;
+  padding-inline: var(--lateral);
+}
+
+.error a { text-decoration: underline; }
