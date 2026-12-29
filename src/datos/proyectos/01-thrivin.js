@@ -3,7 +3,7 @@ export default {
   url: "thrivin", // página: /thrivin.html
   nombre: "Thrivin",
   color: "terracota", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "projectes/thrivin/thrivin_demo_04.jpg", // imagen que pisa el nombre
+  portada: "projectes/thrivin/thrivin_demo_04.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   home: {

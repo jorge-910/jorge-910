@@ -3,7 +3,7 @@ export default {
   url: "cocunat", // página: /cocunat.html
   nombre: "Cocunat",
   color: "salvia", // fondo de la cabecera: ocre, terracota, salvia o azul
-  portada: "projectes/cocunat/cocunat_brand_04.jpg", // imagen que pisa el nombre
+  portada: "projectes/cocunat/cocunat_brand_04.jpg", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
   home: {
