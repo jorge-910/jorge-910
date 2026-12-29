@@ -1,4 +1,5 @@
 ---
+// La primera pieza se recorta a 4:5. Con entera: true en sus datos, se ve completa.
 // Bloque de un proyecto en la home: nombre, texto, enlace y cuatro piezas.
 import Pieza from "./Pieza.astro";
 import { ruta } from "../datos/rutas.js";
@@ -17,7 +18,7 @@ const t = proyecto.home[idioma];
   <div class="bloque-piezas">
     {
       proyecto.home.piezas.map((pieza) => (
-        <div class="bloque-pieza">
+        <div class:list={["bloque-pieza", pieza.entera && "entera"]}>
           <Pieza pieza={pieza} idioma={idioma} enHome />
         </div>
       ))

@@ -159,6 +159,8 @@
 }
 
 .bloque-pieza:nth-child(2) { grid-column-start: 7; }
+.bloque-pieza:nth-child(3) { grid-column-start: 9; }
+.bloque-pieza:nth-child(4) { grid-column-start: 11; }
 
 .bloque-pieza:first-child {
   grid-area: 2 / 1 / span 2 / span 5;
@@ -178,11 +180,21 @@
   object-position: 50% 35%;
 }
 
+/* Pieza grande sin recortar, para las que llevan texto hasta el borde */
+.bloque-pieza.entera:first-child img,
+.bloque-pieza.entera:first-child video { aspect-ratio: auto; }
+
+@media (min-width: 601px) {
+  .bloque-pieza.entera:first-child { grid-column-end: span 4; }
+}
+
 /* Los pares, al revés (en móvil todos van igual) */
 @media (min-width: 601px) {
   .bloque:nth-of-type(even) .bloque-texto { grid-column-start: 1; }
   .bloque:nth-of-type(even) .bloque-pieza:first-child { grid-column-start: 8; }
   .bloque:nth-of-type(even) .bloque-pieza:nth-child(2) { grid-column-start: 1; }
+  .bloque:nth-of-type(even) .bloque-pieza:nth-child(3) { grid-column-start: 3; }
+  .bloque:nth-of-type(even) .bloque-pieza:nth-child(4) { grid-column-start: 5; }
 }
 
 /* ------ Tablet vertical ------ */
@@ -229,7 +241,7 @@
     gap: 12px;
   }
 
-  .bloque h2 { font-size: 20vw; }
+  .bloque h2 { font-size: 18.2vw; }
   .bloque-texto { grid-area: 2 / 1 / auto / -1; }
   .bloque-pieza:nth-child(n) { grid-area: 4 / auto / auto / span 1; padding: 0; }
   .bloque-pieza:nth-child(1) { grid-area: 3 / 1 / auto / -1; }

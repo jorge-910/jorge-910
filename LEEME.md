@@ -52,3 +52,5 @@ Al subir cambios a `main`, GitHub construye y publica la web. Límite de GitHub 
 
 - En cada archivo de `src/datos/proyectos/`, `color` es el fondo de la cabecera (`ocre`, `terracota`, `salvia` o `azul`) y `portada` la imagen que va al lado del nombre.
 - El tamaño del nombre se ajusta solo a su longitud. El enlace al siguiente proyecto también sale solo.
+- Cada sección puede llevar `texto` (una frase bajo el título) y cada pieza, `pie` (texto pequeño debajo).
+- En la home, la primera pieza se recorta a 4:5. Con `entera: true` se ve completa.
