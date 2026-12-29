@@ -4,7 +4,7 @@
 export default {
   es: {
     tituloSeo: "About | Jorge Carrillo — Senior Creative Technologist",
-    descripcionSeo: "Sobre Jorge Carrillo: más de 10 años de experiencia como diseñador híbrido entre el diseño gráfico y la edición de vídeo. Senior Multimedia Designer en Fabletics (2020-2025), actualmente en Cocunat.",
+    descripcionSeo: "Sobre Jorge Carrillo: más de 10 años de experiencia como diseñador híbrido entre el diseño gráfico y la edición de vídeo. Con experiencia en Fabletics y Cocunat, actualmente Video Editor en Thrivin.",
 
     sobreMi: {
       titulo: "Sobre mí",
@@ -32,13 +32,14 @@ export default {
         {
           titulo: "Thrivin",
           fechas: "Abr 2026 — Actualidad",
+          cargo: "Video Editor",
           texto: "Producción de vídeo vertical (9:16) a alto volumen para campañas de Paid Social, con pipeline asistido por IA generativa.",
         },
         {
           titulo: "Cocunat",
-          fechas: "2025 — Actualidad",
+          fechas: "2025 — Mar 2026",
           cargo: "Senior Video Editor",
-          texto: "Responsable del contenido de vídeo publicitario para campañas globales. Lidero la conceptualización y edición de anuncios de alto impacto en redes sociales, colaborando estrechamente con Marketing y CRM para escalar la estrategia de marca mediante experimentación avanzada con IA.",
+          texto: "Responsable del contenido de vídeo publicitario para campañas globales. Lideré la conceptualización y edición de anuncios de alto impacto en redes sociales, colaborando estrechamente con Marketing y CRM para escalar la estrategia de marca mediante experimentación avanzada con IA.",
         },
         {
           titulo: "Fabletics",
@@ -134,7 +135,7 @@ export default {
 
   en: {
     tituloSeo: "About | Jorge Carrillo — Senior Creative Technologist",
-    descripcionSeo: "About Jorge Carrillo: a hybrid profile between graphic design and video editing. Senior Multimedia Designer at Fabletics (2020-2025), currently at Cocunat.",
+    descripcionSeo: "About Jorge Carrillo: a hybrid profile between graphic design and video editing. Previously at Fabletics and Cocunat, currently Video Editor at Thrivin.",
 
     sobreMi: {
       titulo: "About Me",
@@ -162,13 +163,14 @@ export default {
         {
           titulo: "Thrivin",
           fechas: "Apr 2026 — Present",
+          cargo: "Video Editor",
           texto: "High-volume vertical video (9:16) production for Paid Social campaigns, powered by an AI-assisted pipeline.",
         },
         {
           titulo: "Cocunat",
-          fechas: "2025 — Present",
+          fechas: "2025 — Mar 2026",
           cargo: "Senior Video Editor",
-          texto: "In charge of video content for global advertising campaigns. I lead the conceptualization and editing of high-impact social media ads, collaborating closely with Marketing and CRM teams to scale brand strategy through advanced AI experimentation.",
+          texto: "In charge of video content for global advertising campaigns. I led the conceptualization and editing of high-impact social media ads, collaborating closely with Marketing and CRM teams to scale brand strategy through advanced AI experimentation.",
         },
         {
           titulo: "Fabletics",
