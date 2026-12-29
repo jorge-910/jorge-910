@@ -36,6 +36,7 @@ const c = textos[idioma].contacto;
               <h3>{item.titulo}</h3>
               <div class="puesto-detalle">
                 {item.cargo && <h4>{item.cargo}</h4>}
+                {item.nota && <p class="puesto-nota">{item.nota}</p>}
                 <p>{item.texto}</p>
               </div>
             </li>

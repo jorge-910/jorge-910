@@ -121,6 +121,9 @@
 
 .puesto-detalle p { margin: 0; }
 
+/* Cómo fue el trabajo: autónomo, a través de una agencia... */
+.puesto-detalle .puesto-nota { margin: -6px 0 10px; }
+
 /* ------ Fortalezas ------ */
 
 .fortalezas { background-color: var(--ocre); }

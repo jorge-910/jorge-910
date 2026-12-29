@@ -33,6 +33,7 @@ export default {
           titulo: "Thrivin",
           fechas: "Abr 2026 — Actualidad",
           cargo: "Video Editor",
+          nota: "Independent contractor",
           texto: "Producción de vídeo vertical (9:16) a alto volumen para campañas de Paid Social, con pipeline asistido por IA generativa.",
         },
         {
@@ -164,6 +165,7 @@ export default {
           titulo: "Thrivin",
           fechas: "Apr 2026 — Present",
           cargo: "Video Editor",
+          nota: "Independent contractor",
           texto: "High-volume vertical video (9:16) production for Paid Social campaigns, powered by an AI-assisted pipeline.",
         },
         {
