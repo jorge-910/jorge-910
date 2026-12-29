@@ -12,62 +12,57 @@
   line-height: 0.95;
 }
 
-/* ------ Portada: la palabra pisa el retrato ------ */
+/* ------ Portada: la palabra pisa el retrato y sobresale por abajo ------ */
 
 .about-portada {
   position: relative;
   display: grid;
-  align-items: end;
-  height: min(calc(88svh - var(--alto-cabecera)), 52vw);
+  grid-template-rows: minmax(31.5vw, auto) auto;
   padding-inline: var(--borde);
-  background-color: var(--salvia);
-  overflow: hidden;
 }
 
 .about-foto {
   position: absolute;
-  top: 5%;
-  right: -3vw;
-  height: 138%; /* más grande que la caja: se recorta por abajo */
+  top: 0;
+  right: 0;
+  width: 36vw;
+  background-color: var(--salvia);
 }
 
 .about-foto img {
-  width: auto;
-  height: 100%;
+  width: 100%;
+  height: auto;
 }
 
 .about-portada h1 {
   position: relative;
-  margin: 0 0 -0.02em -0.02em;
-  font-size: min(31vw, 62svh);
+  grid-row: 2;
+  margin-left: -0.02em;
+  font-size: 31vw;
   letter-spacing: -0.02em;
   line-height: 0.86;
+}
+
+.entrada {
+  grid-row: 1;
+  width: 54vw;
+  margin: 0;
+  padding-top: clamp(24px, 3vw, 56px);
+  font-size: clamp(20px, 2.7vw, 50px);
+  letter-spacing: -0.015em;
+  line-height: 1.12;
 }
 
 /* ------ Sobre mí ------ */
 
 .sobre-mi {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 80px) var(--hueco);
-}
-
-.entrada {
-  grid-column: 1 / span 11;
-  margin: 0;
-  font-size: clamp(24px, 3.5vw, 64px);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-}
-
-.sobre-mi-texto {
-  grid-column: 4 / -1;
-  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--hueco);
+  margin-left: 25%;
 }
 
-.sobre-mi-texto p { margin: 0; }
+.sobre-mi p { margin: 0; }
 
 /* ------ Experiencia: una fila por puesto ------ */
 
@@ -189,11 +184,7 @@
 /* ------ Tablet vertical ------ */
 
 @media (max-width: 850px) {
-  .about-portada { height: 74vw; }
-  .about-portada h1 { font-size: 31vw; }
-
-  .entrada,
-  .sobre-mi-texto { grid-column: 1 / -1; }
+  .sobre-mi { margin-left: 0; }
 
   .puesto-fechas { grid-column: 1 / -1; }
   .puesto h3 { grid-column: 1 / span 6; }
@@ -208,11 +199,18 @@
 /* ------ Móvil ------ */
 
 @media (max-width: 600px) {
-  .about-portada { height: 112vw; }
+  .about-portada { grid-template-rows: 70vw auto auto; }
   .about-portada h1 { font-size: 30.5vw; }
-  .about-foto { right: -22vw; height: 108%; }
+  .about-foto { width: 78vw; }
 
-  .sobre-mi-texto,
+  .entrada {
+    grid-row: 3;
+    width: auto;
+    padding-top: 40px;
+    font-size: 24px;
+  }
+
+  .sobre-mi,
   .fortalezas ul { grid-template-columns: minmax(0, 1fr); }
 
   .puesto { row-gap: 10px; }

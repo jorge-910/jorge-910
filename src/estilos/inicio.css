@@ -9,7 +9,7 @@
   position: relative;
   display: grid;
   align-content: end;
-  min-height: min(calc(100svh - var(--alto-cabecera)), 62vw);
+  min-height: clamp(48vw, calc(100svh - var(--alto-cabecera)), 62vw);
   padding: 0 var(--borde) 24px;
   overflow: hidden;
 }
@@ -21,17 +21,14 @@
   bottom: 0;
   width: 46vw;
   background-color: var(--ocre);
+  overflow: hidden;
 }
 
 .portada-foto img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 104%;
-  height: 96%;
-  object-fit: contain;
-  object-position: bottom;
-  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%;
 }
 
 .portada h1 {
@@ -204,18 +201,23 @@
 /* ------ Móvil ------ */
 
 @media (max-width: 600px) {
-  .portada { min-height: 176vw; }
+  /* "Hola!" queda encima de la cabeza y el resto pisa el pecho */
+  .portada { min-height: 0; }
 
   .portada-foto {
-    bottom: 76px;
-    left: 22vw;
-    width: auto;
+    bottom: auto;
+    width: 100%;
+    height: 140vw;
   }
 
-  .portada-foto img { left: 44%; width: 215%; max-width: none; height: 99%; }
+  .portada-foto img {
+    height: 125vw;
+    margin-top: 15vw;
+  }
 
   .portada h1 { font-size: 32vw; }
   .portada h1 .palabra { display: block; }
+  .portada h1 .linea:first-child { margin: 5vw 0 62vw; }
 
   .portada-datos { margin-top: 32px; }
 
