@@ -120,6 +120,9 @@
 .una-columna { grid-template-columns: minmax(0, 1fr); }
 .pareja { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* rejilla: "apaisado-y-vertical" → un 16:9 y un 9:16 con la misma altura */
+.apaisado-y-vertical { grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); }
+
 .formato-9-16 { aspect-ratio: 9 / 16; }
 .formato-4-5 { aspect-ratio: 4 / 5; }
 .formato-1-1 { aspect-ratio: 1; }
@@ -138,7 +141,7 @@
 .siguiente strong {
   display: block;
   margin: 0.1em 0 0 -0.04em;
-  font-size: min(22.5vw, calc(164vw / var(--letras)));
+  font-size: min(22.5vw, calc(150vw / var(--letras)));
   letter-spacing: -0.03em;
   line-height: 0.95;
   white-space: nowrap;
@@ -165,13 +168,14 @@
     padding-block: 24px 28px;
   }
 
-  .ficha h1 { font-size: min(22.5vw, calc(164vw / var(--letras))); }
+  .ficha h1 { font-size: min(22.5vw, calc(150vw / var(--letras))); }
   .ficha-foto { grid-area: auto; }
   .ficha-texto { max-width: none; }
 
   .rejilla { gap: 12px; }
 
-  .ancho { grid-template-columns: minmax(0, 1fr); }
+  .ancho,
+  .apaisado-y-vertical { grid-template-columns: minmax(0, 1fr); }
 
   .verticales,
   .estaticos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
