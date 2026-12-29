@@ -191,7 +191,7 @@
 
 @media (max-width: 850px) {
   .portada { min-height: 80vw; }
-  .portada-datos { gap: 20px; }
+  .portada-datos { flex-direction: column; gap: 4px; }
   .portada-foto { width: 53vw; }
 
   .presentacion-texto { grid-column: 5 / -1; }
@@ -217,7 +217,7 @@
   .portada h1 { font-size: 32vw; }
   .portada h1 .palabra { display: block; }
 
-  .portada-datos { justify-content: space-between; gap: 16px; margin-top: 36px; }
+  .portada-datos { margin-top: 32px; }
 
   .presentacion-texto { grid-column: 3 / -1; }
 
