@@ -6,9 +6,7 @@ export default {
   portada: "projectes/fabletics/fabletics_home_01.webp", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "grande-izquierda",
     es: {
       titulo: "Fabletics",
       subtitulo: "Performance Design & UX/UI",

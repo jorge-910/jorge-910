@@ -6,9 +6,7 @@ export default {
   portada: "inici/psc-image-1.webp", // imagen de la cabecera, junto al nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "escalera",
     es: {
       titulo: "PSC",
       subtitulo: "High-Impact Social Media",
