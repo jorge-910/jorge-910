@@ -15,9 +15,10 @@ const c = textos[idioma].contacto;
   <main class="about">
     <header class="about-portada">
       <div class="about-foto">
-        <img src="/img/retrato-about.webp" alt={textos[idioma].inicio.retrato} width="1200" height="1501" fetchpriority="high" />
+        <img src="/img/retrato-about.webp" alt={textos[idioma].inicio.retrato} width="1514" height="1224" fetchpriority="high" />
       </div>
-      <h1>About</h1>
+      <h1 class="about-titular">About</h1>
+      <div class="about-titular about-inverso" aria-hidden="true">About</div>
       <p class="entrada" set:html={entrada} />
     </header>
 

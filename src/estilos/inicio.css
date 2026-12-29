@@ -3,49 +3,66 @@
 .inicio { padding-top: var(--alto-cabecera); }
 
 /* ------ Portada ------
-   Tres capas: panel ocre, retrato y titular por encima */
+   Capas, de abajo arriba: foto, titular negro y el mismo titular en crema.
+   El crema solo aparece sobre el cuerpo y la sombra, gracias a una máscara con
+   la misma medida y posición que la foto. */
 
 .portada {
+  --alto: clamp(48vw, calc(100svh - var(--alto-cabecera)), 62vw);
+  --corte: 50%; /* dónde empieza la foto */
+  --foto-ancho: calc(var(--alto) * 1.2508); /* proporción de la foto */
+  --foto-x: calc(75vw - var(--foto-ancho) * 0.47); /* la cara, centrada en su mitad */
   position: relative;
-  display: grid;
-  align-content: end;
-  min-height: clamp(48vw, calc(100svh - var(--alto-cabecera)), 62vw);
-  padding: 0 var(--borde) 24px;
+  height: var(--alto);
   overflow: hidden;
 }
 
 .portada-foto {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 46vw;
-  background-color: var(--ocre);
-  overflow: hidden;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--corte));
 }
 
 .portada-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 80%;
+  position: absolute;
+  top: 0;
+  left: var(--foto-x);
+  width: var(--foto-ancho);
+  max-width: none;
+  height: var(--alto);
 }
 
-.portada h1 {
-  position: relative;
+.portada-texto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: 0 var(--borde) 24px;
+}
+
+.portada-inversa {
+  color: var(--crema);
+  pointer-events: none;
+  user-select: none;
+  clip-path: inset(0 0 0 var(--corte));
+  -webkit-mask: url("/img/retrato-inicio-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
+  mask: url("/img/retrato-inicio-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
+}
+
+.titular {
   margin-left: -0.05em; /* alinea la primera letra con el margen */
   font-size: 19.4vw;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 0.84;
 }
 
-.portada h1 .linea {
+.titular .linea {
   display: block;
   white-space: nowrap;
 }
 
 .portada-datos {
-  position: relative;
   display: flex;
   gap: 40px;
   margin-top: 3vw;
@@ -187,9 +204,8 @@
 /* ------ Tablet vertical ------ */
 
 @media (max-width: 850px) {
-  .portada { min-height: 80vw; }
+  .portada { --alto: 80vw; --corte: 48%; }
   .portada-datos { flex-direction: column; gap: 4px; }
-  .portada-foto { width: 53vw; }
 
   .presentacion-texto { grid-column: 5 / -1; }
   .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
@@ -201,23 +217,28 @@
 /* ------ Móvil ------ */
 
 @media (max-width: 600px) {
-  /* "Hola!" queda encima de la cabeza y el resto pisa el pecho */
-  .portada { min-height: 0; }
-
-  .portada-foto {
-    bottom: auto;
-    width: 100%;
-    height: 140vw;
+  /* Foto vertical a todo el ancho: "Hola!" encima de la cabeza y el resto sobre el pecho */
+  .portada {
+    --alto: 160.2vw;
+    --corte: 0%;
+    --foto-ancho: 100vw;
+    --foto-x: 0px;
+    height: calc(var(--alto) + 88px);
   }
 
-  .portada-foto img {
-    height: 125vw;
-    margin-top: 15vw;
+  .portada-texto {
+    align-content: start;
+    padding-top: 5vw;
   }
 
-  .portada h1 { font-size: 32vw; }
-  .portada h1 .palabra { display: block; }
-  .portada h1 .linea:first-child { margin: 5vw 0 62vw; }
+  .portada-inversa {
+    -webkit-mask-image: url("/img/retrato-inicio-movil-mascara.webp");
+    mask-image: url("/img/retrato-inicio-movil-mascara.webp");
+  }
+
+  .titular { font-size: 32vw; }
+  .titular .palabra { display: block; }
+  .titular .linea:first-child { margin-bottom: 68vw; }
 
   .portada-datos { margin-top: 32px; }
 

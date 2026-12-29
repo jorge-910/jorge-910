@@ -1,6 +1,7 @@
 ---
 import "../estilos/inicio.css";
 import Base from "../plantillas/Base.astro";
+import TextoPortada from "../componentes/TextoPortada.astro";
 import BloqueProyecto from "../componentes/BloqueProyecto.astro";
 import { textos, contacto } from "../datos/textos.js";
 import { proyectos } from "../datos/proyectos.js";
@@ -27,17 +28,15 @@ const persona = {
 
   <main class="inicio">
     <section class="portada">
-      <div class="portada-foto">
-        <img src="/img/retrato-inicio.webp" alt={t.retrato} width="1200" height="1501" fetchpriority="high" />
+      <picture class="portada-foto">
+        <source media="(max-width: 600px)" srcset="/img/retrato-inicio-movil.webp" width="820" height="1314" />
+        <img src="/img/retrato-inicio.webp" alt={t.retrato} width="1531" height="1224" fetchpriority="high" />
+      </picture>
+      <div class="portada-texto">
+        <TextoPortada titular={t.titular} cargo={t.cargo} lugar={contacto.lugar} />
       </div>
-      <h1>
-        {t.titular.map((linea) => (
-          <span class="linea">{linea.split(" ").map((palabra) => <><span class="palabra">{palabra}</span>{" "}</>)}</span>
-        ))}
-      </h1>
-      <div class="portada-datos">
-        <p><strong>{t.cargo}</strong></p>
-        <p>{contacto.lugar}</p>
+      <div class="portada-texto portada-inversa" aria-hidden="true">
+        <TextoPortada titular={t.titular} cargo={t.cargo} lugar={contacto.lugar} copia />
       </div>
     </section>
 

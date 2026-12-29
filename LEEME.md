@@ -45,5 +45,5 @@ Al subir cambios a `main`, GitHub construye y publica la web. Límite de GitHub 
 
 - El titular gigante está en `src/datos/textos.js` (`titular`): cada texto de la lista es una línea.
 - Cada proyecto elige cómo se colocan sus cuatro piezas en la home con `montaje`: `"escalera"`, `"fila"`, `"grande-izquierda"` o `"grande-derecha"`.
-- Los retratos son `public/img/retrato-inicio.webp` y `retrato-about.webp`, recortados y con fondo transparente. Para cambiarlos, sustituye esos archivos.
+- Los retratos son `retrato-inicio.webp` (y su versión `-movil`) y `retrato-about.webp`, en `public/img/`. Cada uno tiene una `-mascara`: marca la zona donde el titular pasa de negro a crema. Si cambias una foto, hay que rehacer su máscara.
 - Los colores de los fondos salen de `src/estilos/variables.css`.

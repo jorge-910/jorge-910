@@ -12,43 +12,66 @@
   line-height: 0.95;
 }
 
-/* ------ Portada: la palabra pisa el retrato y sobresale por abajo ------ */
+/* ------ Portada ------
+   Igual que en la home: el titular va en negro y en crema, y el crema
+   solo se ve sobre el cuerpo (máscara con la medida de la foto). */
 
 .about-portada {
+  --alto: 50vw;
+  --verde: #909986; /* el mismo verde del fondo de la foto */
+  --foto-ancho: calc(var(--alto) * 1.2369);
+  --foto-x: calc(100vw - var(--foto-ancho));
   position: relative;
   display: grid;
-  grid-template-rows: minmax(31.5vw, auto) auto;
-  padding-inline: var(--borde);
+  grid-template-rows: var(--alto);
 }
 
 .about-foto {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 36vw;
-  background-color: var(--salvia);
+  inset: 0 0 auto;
+  height: var(--alto);
+  background-color: var(--verde);
+  overflow: hidden;
 }
 
 .about-foto img {
-  width: 100%;
-  height: auto;
+  position: absolute;
+  left: var(--foto-x);
+  width: var(--foto-ancho);
+  max-width: none;
+  height: var(--alto);
 }
 
-.about-portada h1 {
+.about-titular,
+.entrada {
   position: relative;
-  grid-row: 2;
-  margin-left: -0.02em;
-  font-size: 31vw;
+  grid-area: 1 / 1;
+}
+
+.about-titular {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--borde) 0.04em;
+  font-size: 23vw;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 0.86;
 }
 
+.about-inverso {
+  color: var(--crema);
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask: url("/img/retrato-about-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
+  mask: url("/img/retrato-about-mascara.webp") var(--foto-x) 0 / var(--foto-ancho) var(--alto) no-repeat;
+}
+
 .entrada {
-  grid-row: 1;
-  width: 54vw;
+  align-self: start;
+  width: 50vw;
   margin: 0;
-  padding-top: clamp(24px, 3vw, 56px);
-  font-size: clamp(20px, 2.7vw, 50px);
+  padding: clamp(24px, 3vw, 56px) 0 0 var(--borde);
+  font-size: clamp(18px, 2.4vw, 46px);
   letter-spacing: -0.015em;
   line-height: 1.12;
 }
@@ -199,14 +222,18 @@
 /* ------ Móvil ------ */
 
 @media (max-width: 600px) {
-  .about-portada { grid-template-rows: 70vw auto auto; }
-  .about-portada h1 { font-size: 30.5vw; }
-  .about-foto { width: 78vw; }
+  .about-portada {
+    --alto: 108vw;
+    --foto-x: calc(50vw - var(--foto-ancho) * 0.49);
+    grid-template-rows: var(--alto) auto;
+  }
+
+  .about-titular { font-size: 30.5vw; }
 
   .entrada {
-    grid-row: 3;
+    grid-area: 2 / 1;
     width: auto;
-    padding-top: 40px;
+    padding: 40px var(--borde) 0;
     font-size: 24px;
   }
 
