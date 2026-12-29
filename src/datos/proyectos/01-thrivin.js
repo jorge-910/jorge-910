@@ -6,9 +6,7 @@ export default {
   portada: "projectes/thrivin/thrivin_demo_04.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "escalera",
     es: {
       titulo: "Thrivin",
       subtitulo: "UGC & Demo Vertical Video",

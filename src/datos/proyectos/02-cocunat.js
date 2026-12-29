@@ -6,9 +6,7 @@ export default {
   portada: "projectes/cocunat/cocunat_brand_04.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "grande-derecha",
     es: {
       titulo: "Cocunat",
       subtitulo: "Creative AI Implementation",

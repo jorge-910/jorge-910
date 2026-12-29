@@ -6,9 +6,7 @@ export default {
   portada: "projectes/anuncis/01_ANUNCIOS_TI.jpg", // imagen que pisa el nombre
 
   // Bloque de la home
-  // montaje: "escalera", "fila", "grande-izquierda" o "grande-derecha"
   home: {
-    montaje: "fila",
     es: {
       titulo: "Affinity",
       subtitulo: "Visual Systems & Graphic Craft",
