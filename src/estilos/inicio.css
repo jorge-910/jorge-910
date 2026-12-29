@@ -137,7 +137,7 @@
 }
 
 .bloque-texto {
-  grid-area: 2 / 8 / auto / span 4;
+  grid-area: 2 / 7 / auto / span 4;
 }
 
 .bloque h3 {
@@ -175,11 +175,12 @@
 .bloque-pieza:first-child video {
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 50% 35%;
 }
 
 /* Los pares, al revés (en móvil todos van igual) */
 @media (min-width: 601px) {
-  .bloque:nth-of-type(even) .bloque-texto { grid-column-start: 2; }
+  .bloque:nth-of-type(even) .bloque-texto { grid-column-start: 1; }
   .bloque:nth-of-type(even) .bloque-pieza:first-child { grid-column-start: 8; }
   .bloque:nth-of-type(even) .bloque-pieza:nth-child(2) { grid-column-start: 1; }
 }
