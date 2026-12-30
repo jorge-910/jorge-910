@@ -30,9 +30,17 @@ export default {
       titulo: "Experiencia",
       lista: [
         {
+          titulo: "CaixaBank",
+          fechas: "Oct 2026 — Actualidad",
+          cargo: "Motion Art Director",
+          nota: "Vía Buzz Marketing Networks",
+          texto: "Vídeo y motion graphics para campañas de CaixaBank: pantallas de oficina, exterior digital y vídeos formativos. Del storyboard al máster, con adaptaciones a formatos e idiomas e imagen generada con IA.",
+        },
+        {
           titulo: "Thrivin",
           fechas: "Abr 2026 — Actualidad",
           cargo: "Video Editor",
+          nota: "Independent contractor",
           texto: "Producción de vídeo vertical (9:16) a alto volumen para campañas de Paid Social, con pipeline asistido por IA generativa.",
         },
         {
@@ -161,9 +169,17 @@ export default {
       titulo: "Experience",
       lista: [
         {
+          titulo: "CaixaBank",
+          fechas: "Oct 2026 — Present",
+          cargo: "Motion Art Director",
+          nota: "Via Buzz Marketing Networks",
+          texto: "Video and motion graphics for CaixaBank campaigns: branch screens, digital out-of-home and training videos. From storyboard to master, with format and language adaptations and AI-generated imagery.",
+        },
+        {
           titulo: "Thrivin",
           fechas: "Apr 2026 — Present",
           cargo: "Video Editor",
+          nota: "Independent contractor",
           texto: "High-volume vertical video (9:16) production for Paid Social campaigns, powered by an AI-assisted pipeline.",
         },
         {
